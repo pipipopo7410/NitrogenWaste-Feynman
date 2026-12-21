@@ -1039,7 +1039,7 @@ function render(){
  $('names').dataset.level=labels;$('names').setAttribute('aria-label','標示，目前'+['全部標示','系統標示','隱藏標示'][labels]);
  $('names').title='切換標示多寡';
 
- Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',(paused?0:rate+1)===i);e.setAttribute('aria-pressed',String(i===rate))});
+ Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',(paused?0:rate+1)===i);e.setAttribute('aria-pressed',String((paused?0:rate+1)===i))});
  $('undo').disabled=!historyLog.length;
  $('clear').disabled=!pieces.length&&!task&&!expanded&&!quickFood&&!built;
  for(let id of ['inhale','exhale']){
