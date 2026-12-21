@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta name="application-name" content="氮廢何來何去 v0.13"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>氮廢何來何去？｜剛剛數位小教室</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:root{font:16px/1.5 'PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',system-ui,sans-serif;color:#263450;--ink:#263450;--vio:#6352ce;--pale:#f0efff;--accent:#5848be;--line:#d8e0ed}
+body{margin:0;overflow:hidden;overscroll-behavior:none;background:#f4f7fd}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;padding:0;border:none;background:transparent;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap}
+button:disabled{cursor:default;opacity:.37}button:active:not(:disabled){filter:brightness(.95)}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #8a78e2;outline-offset:3px}
+[hidden]{display:none!important}svg.ui{width:1.32em;height:1.32em;flex:none;stroke-width:2;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;isolation:isolate;background:radial-gradient(ellipse at 42% 45%,#fff 0%,#f8faff9c 42%,transparent 82%),radial-gradient(#bccce055 1px,transparent 1.5px) center/22px 22px,#eef4fc}
+header,.brand,.tools,.seg,footer,.strip,.row,.cap{display:flex;align-items:center}
+header{position:relative;justify-content:space-between;padding:0 3vw;height:clamp(56px,8.2vh,82px);background:#fffffff2;border-bottom:1px solid #dce2f1}
+.brand{gap:.52em;font-size:clamp(20px,1.82vw,34px);font-weight:900;letter-spacing:.04em}
+.brand svg{width:1.67em;height:1.67em}
+.seg{border-radius:15px;background:#eef0f9;padding:4px;gap:3px}
+.seg button{min-height:2.55em;padding:0 1.05em;border-radius:12px;color:#56617d;flex:1}
+.seg button.on,.primary{color:white;background:var(--vio);box-shadow:0 3px 8px #51439027}
+.tools{gap:1.5vw;font-size:clamp(14px,1.12vw,18px)}.tools button{min-height:42px}.tools button:last-child{border-left:1px solid var(--line);padding-left:1.5vw}
+#scene{height:100%;min-height:0;position:relative;touch-action:none;isolation:isolate}
+#flow{pointer-events:none;contain:strict;will-change:transform}#body,#flow,#chips,#effects{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#chips,#effects{pointer-events:none}#effects{z-index:3}
+#body text{fill:var(--ink);font-size:29px;font-weight:800;text-anchor:middle;paint-order:stroke fill;stroke:#f9fbff;stroke-width:7;stroke-linejoin:round;letter-spacing:1.6px}
+#body .fine{font-size:24px;fill:#775526}#body .minor{font-size:24px;fill:#526381;letter-spacing:3px}
+#body .station{cursor:pointer;outline:none}#body .station .halo{fill:transparent;stroke:transparent;stroke-width:4}
+#body .station:focus-visible .halo,#body .station.hint .halo{fill:#ffd55722;stroke:#e4ad2f;stroke-dasharray:12 8;animation:dash 4s linear infinite}
+#body .station .art{transform-box:fill-box;transform-origin:center;transition:transform .16s}
+#body .station.tap .art{animation:press .4s ease-out}
+#body.noNames .label{display:none}
+@media(hover:hover){.station:not([data-loc=lung]):hover .art{transform:scale(1.055)}button:hover:not(:disabled){filter:brightness(.96)}}
+@keyframes dash{to{stroke-dashoffset:-80}}
+@keyframes press{30%{transform:scale(1.08,.86)}65%{transform:scale(.96,1.07)}}
+.row{gap:.6em}#buttons button,.primary,.secondary{min-height:2.85em;font-size:clamp(15px,1.2vw,20px);border-radius:13px;padding:0 1em;flex:1}
+.secondary{background:var(--pale);color:#4f41b3}
+.strip .sep{height:1.4em;width:1px;background:#d6ddeb}
+.float{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;z-index:6}
+.key{min-height:2.7em;background:#6654d1;border:2px solid white;box-shadow:0 4px #493aab,0 7px 10px #382a6e24;color:#fff;letter-spacing:.02em;padding:0 .9em;font-size:clamp(15px,1.27vw,23px);border-radius:16px;font-weight:850}
+.key:active{translate:0 2px}
+#pee{background:#e5ef8d;color:#3e5018;box-shadow:0 4px #a4b444,0 7px 12px #85541922}
+#signal{font-size:clamp(14px,1.25vw,20px);padding:.5em .85em;background:#303752f2;color:white;box-shadow:0 4px 14px #33405a26;border-radius:14px;pointer-events:none;z-index:10}
+#signal.toxic{background:#ddf6a9;color:#355324;border:2px solid #9bc757}
+#signal.renal{background:#e2f8ff;color:#184562;border:1px solid #8fc6e5}
+#signal.sun{background:#fff0b5;color:#874e10;border:1px solid #f7ce53}
+#cue{position:absolute;bottom:0;left:50%;translate:-50% 0;z-index:8;white-space:normal;max-width:95%;width:max-content;border-radius:13px;padding:.55em 1.1em;background:#22344ef2;color:white;font-size:clamp(14px,1.1vw,20px);text-align:center;pointer-events:none}
+.token{position:absolute;top:0;left:0;border-radius:50%;width:var(--size);height:var(--size);display:block;line-height:1;will-change:transform;pointer-events:none}
+.token{pointer-events:auto;cursor:grab;touch-action:none}
+.orb{border-radius:50%;width:var(--size);height:var(--size);background:radial-gradient(ellipse at 25% 10%,#ffffffce,transparent 56%),var(--t);border:2px solid var(--edge);box-shadow:inset 0 -3px #27395713,inset 0 0 0 2px #ffffff60,0 2px 5px #1e245333;display:grid;place-items:center;font:bold calc(var(--size)*var(--ratio,.34))/1 Arial,'Microsoft JhengHei',sans-serif;color:#233653;position:relative}
+.token.selected .orb{outline:3px solid #7654cc;outline-offset:3px}
+.orb svg{width:92%;height:92%}
+@keyframes tox{to{transform:rotate(45deg) scale(1.13);opacity:.42}}
+@keyframes bubble{from{transform:translateY(.5em);opacity:0}30%{opacity:1}to{transform:translateY(-1.1em);opacity:0}}
+.orb .dot{position:absolute;width:13%;height:13%;border:1px solid #138772;background:#33c692;left:50%;top:50%;border-radius:100%}
+dialog{border:0;border-radius:24px;padding:24px;width:min(435px,90vw);background:white;color:var(--ink);box-shadow:0 12px 50px #25395433}
+dialog::backdrop{background:#16213d70;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 12px}dialog p{margin:.7em 0 1em}dialog small{display:block;line-height:1.6;margin:1em 0;color:#4f617e}
+dialog .row{justify-content:center}
+@media(prefers-reduced-motion:reduce){.orb:before,.orb:after{animation:none!important}}
+#foodPath{transition:opacity .18s}
+#effects{z-index:1;overflow:hidden}#chips{z-index:2}
+.trace{position:absolute;top:0;left:0;border-radius:50%;width:calc(var(--size)*.22);height:calc(var(--size)*.22);background:radial-gradient(circle at 32% 26%,#ffd4ea,#d52284 61%);border:1px solid #a0256e;will-change:transform,opacity}
+#signal.wait{background:#fdfdff;color:#5845a7;border:1.5px solid #d9d4f8;font-weight:700}
+#signal.mix{background:#f6fad7;color:#46561c;border:1.5px solid #dce987;font-weight:700}
+.orb .dot{z-index:0}.symbol{z-index:1}
+.token[data-kind=w] .symbol{text-shadow:0 0 3px #effa82,0 0 2px white}
+#app.systems{background:#0f1219}
+.systems #body text{stroke:#fff0e3;stroke-width:6px;font-size:27px;letter-spacing:1px;fill:#383643}
+.systems #body .systemTag text{stroke:none;font-size:25px;fill:#37333c}
+.systems #body .minor{font-size:23px;fill:#87432d;stroke-width:4}
+.systems #body .fine{font-size:22px;fill:#645077;stroke-width:4}
+.systems #body [data-loc="out"] text,.systems #body [data-loc="air"] text{fill:#eef4ff;stroke:#0f1219}
+.systems #body [data-loc="air"] path{stroke:#66c4eb}
+.systems #cue{box-shadow:0 0 0 1px #7886a0}
+.systems #body [data-loc="out"] .art path{stroke:#c3b1d4;fill:#161d2b;stroke-dasharray:7 5}
+main{position:relative;flex:1;min-height:0;overflow:hidden;padding:.45vh 0}
+#scene{--button:clamp(15px,2.05vh,22px)}
+#body .station[data-loc=lung] .art{transition:none}
+#body .systemTag{pointer-events:all;cursor:help}
+#body.minimal .station .label,#body.minimal .fine{display:none}
+#body,#flow{transform:none;transform-origin:center}
+#body{overflow:hidden}
+header{height:clamp(57px,7vh,80px);padding-inline:2vw;gap:1vw;z-index:15;flex:none}
+.brand{white-space:nowrap;font-size:clamp(18px,1.7vw,30px)}
+.strip{gap:1vw;font-size:clamp(14px,1.14vw,19px)}
+.strip>button{min-height:40px;color:#48417b}
+.strip .sep{height:22px;width:1px;background:var(--line)}
+#play{color:#5947ba}
+#speed{align-items:center;padding:4px 5px 4px 12px;gap:4px;border-radius:13px}
+#speed span{margin-right:.4em;color:#56617d;font-weight:700}
+#speed button{padding:0 .64em;min-height:2.25em;border-radius:10px}
+.tools button{font-size:inherit}
+.actions{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,15px);font-size:var(--button)}
+.actions button{width:100%;font-size:inherit;border-radius:16px;min-height:2.95em;gap:.58em;justify-content:flex-start;border:1px solid #ffffff90;box-shadow:inset 0 2px #fff6,0 3px var(--rim),0 6px 14px #15122829;background:var(--buttonBg);padding:.38em 1em;color:var(--text);transition:box-shadow .15s,background .18s;letter-spacing:.025em}
+.actions button:active:enabled{transform:translateY(2px);box-shadow:0 1px var(--rim)}
+.actions button svg{width:1.95em;height:1.95em}
+#intake{--buttonBg:#ffe69d;--text:#654013;--rim:#d79d39}
+#drink{--buttonBg:#d6f2ff;--text:#174866;--rim:#7ba4c2}
+#vent{--buttonBg:#aaebff;--text:#0a3a59;--rim:#5baecf}
+#vent button:disabled{background:#dde4ee;color:#647088;border-color:transparent;box-shadow:none;opacity:.74}
+#vent button:enabled{box-shadow:0 3px var(--rim),0 0 0 2px #6edbff60,0 0 22px #33bae622}
+#vent button[data-next=true]:disabled{opacity:.78;background:#bcefff;color:#124a67}
+#intake button:disabled{opacity:.67}
+#intake.quick button{background:#ffefc2}
+.key{font-size:var(--button)}
+.token .symbol{display:block;text-align:center;line-height:1.05;white-space:nowrap;letter-spacing:0}
+.token[data-kind=old] .orb{border-style:dashed}
+#metabolism{display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);pointer-events:none}
+#metabolism button{pointer-events:auto;min-height:2.58em;padding:.28em .8em;border-radius:14px;border:1px solid #ffffffb8;line-height:1.2;box-shadow:inset 0 2px #ffffff52,0 3px var(--depth),0 6px 12px #15122826;background:var(--face);color:var(--txt)}
+#react{--face:#ffc4ae;--depth:#d77050;--txt:#7b2d26}
+#make{--face:#ffc384;--depth:#cf7338;--txt:#632c0e}
+#old{--face:#ffe5bd;--depth:#bd8750;--txt:#653b21}
+#egg,#intake.quick #egg{--buttonBg:#ffcc92;--rim:#d28749;background:var(--buttonBg);color:#663514}
+#drink,#intake.quick #drink{--buttonBg:#dce2ff;--rim:#9599dc;background:var(--buttonBg);color:#404875}
+#convert{background:#deb8f8;color:#59346b;box-shadow:0 3px #9966bf}
+#signal.renal{background:#efdbfc;color:#5b3668;border-color:#cd9ee5}
+#signal.carbs{background:#fff1ae;color:#6d4512}
+#signal.protein{background:#ffdfb1;color:#693813}
+#metabolism.tight button{font-size:clamp(13px,1.95vh,17px);min-height:2.4em;padding:.24em .55em}
+#thermal{position:absolute;overflow:visible;pointer-events:none;z-index:4}
+#body .station[data-loc=cell] .art{transition:none}
+#body .station[data-loc=cell].energized .art{animation:none}
+
+.orb{font-family:inherit}
+#alarm{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .48s ease-out;box-shadow:inset 0 0 var(--blur,14px) var(--rimSize,1px) #ff1f38,inset 0 0 0 var(--rimSize,1px) #f42c3c}
+#alarm.active{transition:opacity .12s linear}
+#danger{padding:.58em .9em;border:1.5px solid #ff787c;border-radius:16px;background:#661f2b;color:#fff5ee;box-shadow:0 5px 18px #55041040;pointer-events:none;font-size:clamp(14px,1.82vh,21px);font-weight:800;text-align:center;min-width:9.8em}
+#danger small{display:block;font-size:.86em;color:#ffdbce}
+#danger .meter{margin:.48em 0 .36em;display:flex;gap:5px}
+#danger i{flex:1;height:.32em;border-radius:99px;background:linear-gradient(to right,#ff9986 var(--pct),#ffffff33 var(--pct))}
+#failure{text-align:center}#failure h2{color:#aa2b43}#failure::backdrop{background:#390410a8}
+#failure .secondary{color:#8d2137;background:#ffe8ed}
+#failure .primary{background:#ac2841}
+#cue{bottom:2%;font-weight:650}
+dialog p{font-size:16px}dialog h2{font-size:22px}
+#airDots{pointer-events:none}
+@media(max-width:1070px){.tools span{display:none}.tools{gap:13px}.tools button{min-width:30px}.strip{gap:1.3vw}.tools button:last-child{padding-left:10px}}
+@media(max-width:850px){header{height:auto;flex-wrap:wrap;gap:2px 5px;padding:4px 3vw 7px}.strip{order:3;width:100%;justify-content:center;gap:2vw}.strip>button{min-height:36px}#speed{font-size:14px}.tools button{min-height:36px}}
+@media(max-width:560px){
+ #scene{--button:14px}
+ #metabolism{flex-direction:row;gap:5px}
+ #metabolism.tight button{font-size:clamp(12px,3.56vw,16px);padding:.25em .43em;border-radius:10px}
+ .brand{font-size:17px}.strip{gap:1.8vw;font-size:13px}.strip svg,.strip .sep{display:none}#speed{padding:3px;font-size:13px;gap:0}#speed button{padding:0 .42em}#speed span{margin:0 .2em}
+ #intake{flex-direction:row;gap:6px}#intake button{width:auto;padding:.25em .64em;gap:.27em}
+ #vent{flex-direction:row;gap:5px}#vent button{padding:.3em .65em;gap:.16em;min-height:2.55em}
+ .actions button{border-radius:12px}.actions button svg{width:1.42em;height:1.42em}
+ #signal,#danger{font-size:13px;padding:5px 8px}.key{padding:0 .7em;border-radius:12px}
+ #cue{bottom:1%}
+}
+@media(max-height:560px) and (orientation:landscape){header{height:44px;flex-wrap:nowrap;padding:0 1.2vw}.strip{width:auto;order:0;font-size:13px;gap:1vw}.tools button{min-height:29px;min-width:20px}.tools{gap:8px}.brand{font-size:14px}.brand svg,.strip svg,.strip .sep{display:none}#speed{font-size:12px;padding:2px 3px}#speed span{display:none}.actions button{padding:.2em .7em;min-height:2.45em;font-size:13px}.actions button svg{width:1.5em;height:1.5em}#scene{--button:13px}#danger,#signal{font-size:12px}}
+#mode{gap:2px;padding:4px;background:#eceefa;flex:none}
+#mode button{font-size:clamp(14px,1.12vw,18px);padding:0 .76em;min-height:2.48em}
+#mode button[aria-pressed=true]{background:#5b50c6;color:white;box-shadow:0 2px 5px #48399c30}
+#vent,#intake{flex-direction:row;gap:7px;align-items:stretch}
+#vent button,#intake button{width:auto;min-height:2.52em;padding:.31em .68em;gap:.32em;border-radius:14px;justify-content:center}
+#intake button svg,#vent button svg{width:1.55em;height:1.55em}
+#scene{--button:clamp(15px,1.96vh,21px)}
+#scene.stack #intake{flex-direction:column;gap:6px}
+#scene.stack #intake button{width:100%;justify-content:flex-start}
+#scene.stack #vent button{padding:.26em .53em}
+#scene.stack #vent svg{display:none}
+#scene.stack #intake,#scene.stack #vent{font-size:clamp(13px,1.94vw,17px)}
+#scene.stack #intake button svg{width:1.3em;height:1.3em}
+#scene.stack #intake button{padding:.3em .5em;min-height:2.46em}
+#particles{position:absolute;pointer-events:none;z-index:3}
+#autoList{display:none}
+.demo #autoList{display:flex;flex-direction:column;gap:clamp(6px,1.1vh,12px);align-items:stretch}
+.demo #metabolism,.demo #convert,.demo #pee,.demo #signal,.demo #chips,.demo #danger,.demo #effects,.demo #airDots,.demo #inhale,.demo #exhale,.demo #undo{display:none!important}
+#autoBreath{display:none}
+.demo #autoBreath{display:inline-flex}
+.demo #intake button,.demo #autoBreath{opacity:.88}
+.demo #intake button.on,.demo #autoBreath.on{opacity:1;outline:2px solid #fff;outline-offset:2px}
+#autoList button{font-size:clamp(15px,1.9vh,21px);color:#d7dfea;background:#202532;border:1.5px solid #424c60;display:flex;justify-content:flex-start;gap:.51em;min-height:2.58em;border-radius:13px;padding:0 .74em;box-shadow:0 2px 3px #07072810}
+#app:not(.systems) #autoList button:not(.on){background:white;color:#536483;border-color:#d0d7e7}
+#autoList button.on{background:var(--chip);border-color:var(--rim);color:#222c44}
+#autoList button i{width:.89em;height:.89em;border:1px solid var(--rim);border-radius:50%;background:var(--chip);flex:none;box-shadow:inset 1px 2px #ffffff75}
+#autoList button.on i{background:#253448;border-color:#253448;box-shadow:none;position:relative}
+#autoList button.on i:after{content:'';position:absolute;left:34%;top:11%;width:23%;height:49%;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#app.demo #body [data-loc=air] .art{opacity:.5}
+#demoHelp{display:none}.demoHelp #demoHelp{display:block}.demoHelp #tutorial{display:none}
+#app.demo #body .station .art{transition:none}
+#scene.tight #autoList{display:grid;grid-template-columns:repeat(4,auto);gap:6px;justify-content:center}
+#scene.tight #autoList button{font-size:clamp(12px,3.5vw,16px);padding:.25em .43em;gap:.26em;min-height:2.68em;border-radius:11px}
+#scene.tight #autoList button i{width:.82em;height:.82em}
+#scene.tight #autoList[hidden]{display:none}
+#scene.tight:not(.autoScene) #autoList{display:none}
+#scene.tight #metabolism{flex-direction:column;gap:6px}
+#scene.tight #vent,#scene.tight #intake{font-size:clamp(12px,3.25vw,15px)}
+#scene.tight #intake button,#scene.tight #vent button{padding:.24em .42em;min-height:2.4em;border-radius:10px}
+#scene.tight #intake{gap:4px}
+#scene.tight #body [data-loc=air]{display:none}
+#scene.tight #vent button,#scene.tight #intake button{min-width:36px}
+#scene.tight #intake button svg{display:none}
+#scene.tight #intake button{justify-content:center}
+#scene.tight #vent{gap:4px}
+#scene.tight #intake button{min-width:clamp(66px,18.6vw,86px)}
+#scene.tight #danger{min-width:0;font-size:12px}
+#scene.tight #danger small{display:none}
+#scene.tight #autoList button:last-child{grid-column:3}
+#scene.tight #autoList button:nth-child(5){grid-column:1}
+#scene.stack #vent button#autoBreath{min-width:5.8em}
+#scene.stack:not(.tight) #autoList button{font-size:clamp(14px,1.92vw,17px);min-height:2.67em}
+#scene.stack:not(.tight) #autoList{gap:7px}
+#scene.tight #metabolism button{font-size:clamp(12px,3.49vw,16px)}
+@media(max-width:1280px){.tools span{display:none}.tools{gap:.65vw}.tools button{min-width:30px}.strip{gap:1vw}header{padding-inline:1.35vw}}
+@media(max-width:1080px){header{height:auto;flex-wrap:wrap;gap:0 5px;padding:4px 2vw}.strip{order:3;width:100%;justify-content:center;gap:2vw}.strip>button{min-height:36px}.brand{font-size:18px}.tools button{min-height:36px}}
+@media(max-width:560px){.brand{font-size:15px;letter-spacing:0}.brand svg{display:none}#mode button{font-size:13px;min-height:2.4em;padding:0 .43em}#mode{padding:3px}.tools{gap:3px}.tools button{min-width:24px;padding:0!important}.strip{font-size:13px;gap:1.5vw}.strip button{gap:.12em}.strip svg,.strip .sep{display:none}#speed{padding:2px}.tools svg{width:18px;height:18px}}
+@media(max-width:368px){.brand{font-size:13px}.tools button{min-width:20px}#mode button{font-size:12px;padding:0 .27em}header{gap:2px}.strip{gap:1vw;font-size:12px}}
+@media(max-height:560px) and (orientation:landscape){header{flex-wrap:nowrap;height:44px;padding:1px 1vw}.brand{display:none}.strip{width:auto;order:0;font-size:12px;gap:.85vw}.strip svg,.strip .sep{display:none}#speed span{display:none}#mode button{font-size:12px}#scene{--button:13px}#autoList button{font-size:13px;min-height:2.2em}#vent button svg,#intake button svg{display:none}#vent button,#intake button{min-height:2.1em;padding-inline:.58em}.demo #autoList{gap:4px}}
+
+#mode,#speed{background:none;padding:0;gap:6px}
+#mode button,#speed button,.strip>button,.tools button{background:#fff;border-radius:10px;border:1px solid #ced5e6;box-shadow:0 2px #d6dce8;min-height:2.5em;padding:0 .65em;color:#3b4863}
+#mode button[aria-pressed=true],#speed button.on{background:#5546b8;color:white;border-color:#5143aa;box-shadow:0 2px #382c8c}
+.strip .sep{display:none}.strip,.tools{gap:.55vw}
+#mode button{font-weight:850}
+#intake #rice,#intake.quick #rice{background:#ffbf82;--rim:#dd803a;color:#643309}
+#intake #egg{background:#fff4bc;--rim:#debb52;color:#57451e}
+#intake #drink{background:#96d5ff;--rim:#3686cc;color:#184c82}
+#intake.quick #rice,#signal.carbs{background:#ffbfdf;color:#852651;--rim:#b73478}
+#vent{--buttonBg:#a3f1e5;--rim:#38ae9b;--text:#155849}
+#exhale:enabled{background:#e5e8ee;color:#374259;--rim:#838da0}
+#convert,#signal.renal{background:#e1f390;color:#46521c;border-color:#a4bc3b;box-shadow:0 3px #99ae32}
+#pee,#signal.mix{background:#ffdf6a;color:#71500f;box-shadow:0 3px #d09f16}
+#old,#make,#signal.protein{--face:#fff4b6;--depth:#cda944;--txt:#644916}
+#autoList:after{content:attr(data-count);text-align:center;color:#8791a9;align-self:center;font-size:14px;font-weight:700}
+#app.systems #autoList:after{color:#cad2e3}
+#scene.tight #autoList:after{font-size:12px;grid-row:2;grid-column:4;justify-self:start;max-width:30px;line-height:1.2;white-space:normal}
+@media(max-width:1160px){header{height:auto;flex-wrap:wrap;gap:5px;padding:5px 2vw 7px}.strip{order:3;width:100%;justify-content:center;gap:1vw}.tools button{padding:0 .36em}.strip>button{padding:0 .5em}}
+@media(max-width:560px){.strip>button,#speed button{padding:0 .36em;min-height:2.4em}.tools button{min-height:28px}.strip{gap:4px}#speed{gap:3px}#speed span{margin:0}.brand{font-size:14px}#mode{gap:4px}#mode button{padding:0 .4em}#scene.tight #intake button{min-height:2.25em}}
+@media(max-width:374px){#speed span{display:none}.brand{font-size:12px}#mode button{padding:0 .22em}}
+@media(max-height:560px) and (orientation:landscape){header{flex-wrap:nowrap;padding:2px 1vw}.strip{order:0;width:auto}.strip>button,#speed button{padding:0 .36em}.tools button{min-height:30px}}
+#scene.tight:not(.autoScene) #intake button{min-height:2.24em}
+#scene.tight:not(.autoScene) #intake{gap:4px}
+#scene.tight #intake button{min-width:clamp(62px,17vw,80px)}
+#app:not(.systems) #scene.tight #body .minor{font-size:21px}
+@media(min-width:1161px) and (max-width:1250px){.strip button{padding-inline:.45em}}
+#app.systems{background:radial-gradient(ellipse at 50% 44%,#24384a,#111f32 75%)}
+.systems #body .station text,.systems #body .fine{fill:#273243;stroke:#fffaf1c9;stroke-width:4px;font-size:22px;letter-spacing:.3px;font-weight:750}
+.systems #body .fine{font-size:19px}
+.systems #body .minor{font-size:21px;fill:#914553}
+.systems #body .station .label{pointer-events:none}
+.systems #body [data-loc=air] text,.systems #body [data-loc=out] text{stroke:#152437}
+#body.minimal .minor,#body.minimal .fine,#body .systemNames{display:none}
+#body.minimal:not(.noNames) .systemNames{display:inline}
+#body.minimal .systemNames .systemTag{pointer-events:all}
+#body:not(.minimal):not(.noNames) .systemNames{display:inline}
+#body:not(.minimal) .systemNames{opacity:.94}
+#body .systemTag text{font-weight:800}
+#body .station[data-loc=kid] text{font-size:20px}
+#body.working [data-loc=kid] .label,#body.working .fine,#body.working .systemTag:last-child{display:none}
+#renalFX{position:absolute;pointer-events:none;overflow:visible;z-index:2}
+#renalFX text{fill:#172e44;text-anchor:middle;font-weight:800;font-family:inherit}
+#mode button[aria-pressed=true],#speed button.on{background:#246668;border-color:#205e60;box-shadow:0 2px #134447}
+#app .strip #play{color:#235760}
+#autoList button{background:#20354a;border-color:#425970;color:#edf5fa}
+#app #metabolism{flex-direction:column;gap:6px}
+#app #metabolism button{border-radius:12px;min-height:2.4em}
+#app #metabolism.compact button{font-size:clamp(12px,2.1vw,16px);padding:.24em .49em}
+#app #metabolism:not([hidden]):before{content:"";position:absolute;top:50%;left:-17px;width:16px;height:2px;background:#71c6b6}
+#app #metabolism.compact:not([hidden]):before{top:-10px;left:50%;height:10px;width:2px}
+#react{--face:#aceada;--depth:#519f91;--txt:#11483f}
+#make{--face:#ffedb7;--depth:#c99842;--txt:#5d4012}
+#old{--face:#f1f6fa;--depth:#9dafc1;--txt:#354760}
+#pee,#signal.mix{background:#ffe2a2;color:#664115;box-shadow:0 3px #cd953d;border-color:#ffd384}
+#convert,#signal.renal{background:#ddedaf;color:#425224;box-shadow:0 3px #95ab5d}
+.token[data-kind=n] .orb{background:#65e29f;color:#102b25;border:3px solid #102b25;box-shadow:0 0 0 2px #8effb6,0 0 16px #25db79}
+.token[data-kind=u] .orb{background:#d8eaaa;border-color:#678445}
+.hazard{position:absolute;left:50%;bottom:74%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(10px,calc(var(--size)*.239),17px);line-height:1.3;border:1px solid #fff;border-radius:6px;padding:1px 4px;gap:2px;background:#384832;color:#f8ffda;font-weight:800}
+.token[data-kind=n] .hazard{background:#221e2a;color:#fff;border-color:#9bffb1}
+.orb .hazard svg{width:1.28em;height:1.28em}
+.token[data-kind=w] .orb{background:#ffda84;border-color:#b77a25;color:#573710;border-radius:48% 48% 50% 50%}
+#scene.tight #body .station text{font-size:25px}
+#scene.tight #body .fine{font-size:22px}
+#alarm.active{transition:none}
+
+#body.working .renalLead{display:none}
+#app.systems #body [data-loc=air] text,#app.systems #body [data-loc=out] text{fill:#edf6ff}
+#app.systems #body .station text,#app.systems #body .fine{font-weight:650}
+#app.systems #body .fine{stroke-width:5px}
+#app #scene.tight #metabolism.compact button{font-size:clamp(11px,3vw,15px)}
+#body.working .systemNames .systemTag:last-child{display:none}
+#body.hasMaterial [data-loc=cell] .label{opacity:1}
+#app header{background:#f7fafb;border:0;gap:14px;padding:0 2vw;height:clamp(56px,6.6vh,76px);color:#19354a;box-shadow:0 2px 14px #08162426}
+#app header button{font-size:clamp(14px,1.12vw,19px);min-height:2.64em;border:1px solid #d6e2e6;border-radius:14px;background:white;color:#345264;box-shadow:0 2px 4px #1634490b;padding:0 .81em;gap:.43em;font-weight:700}
+#app header .seg,#app header .tools{gap:clamp(8px,1vw,18px)}
+#app header .strip{gap:clamp(16px,2vw,36px)}
+#app header #mode button[aria-pressed=true],#app header #speed button.on{background:#116865;border-color:#116865;box-shadow:0 3px 8px #11686524;color:white}
+#app header #speed button{padding:0;min-width:2.63em;border-radius:50%}
+#app header #play{background:#e0f2ee;color:#146159;border-color:#cce7df}
+#app header .tools button{border:0;background:transparent;box-shadow:none;padding:0 .27em}
+#app header .tools button:hover{background:#e6eff2}
+#app header .tools button svg{width:1.5em;height:1.5em}
+#app header .brand{font-size:clamp(17px,1.52vw,28px);gap:.37em}
+#app header #speed span{color:#586e7b;margin:0}
+#app #scene #intake button svg{display:block;width:1.75em;height:1.75em;flex-shrink:0}
+#app #scene.stack #intake button svg{width:1.5em;height:1.5em}
+#app #scene.dock.autoScene:not(.tight) #autoList{display:flex;flex-direction:row;gap:7px}
+#app #scene.dock:not(.tight) #autoList button{padding:0 .55em;font-size:clamp(13px,1.8vw,17px);gap:.28em}
+#app #scene.dock:not(.tight) #autoList:after{display:none}
+#app #scene.tight #intake{flex-direction:row;gap:4px}
+#app #scene.tight #intake button{flex-direction:column;gap:1px;padding:3px 2px;min-width:clamp(31px,8.6vw,48px);border-radius:10px;font-size:clamp(11px,3.05vw,15px)}
+#app #scene.tight #intake.quick button{font-size:clamp(10px,2.7vw,13px)}
+#app #scene.tight #intake button svg{width:1.67em;height:1.67em}
+#body .station .sprout{pointer-events:none}
+@media(max-width:1220px){
+ #app header{gap:10px;padding:0 1.4vw;flex-wrap:nowrap}
+ #app header .tools span{display:none}
+ #app header .strip{order:0;width:auto;gap:15px}
+ #app header button{font-size:14px;padding:0 .64em}
+ #app header .tools button{min-width:32px}
+ #app header #speed,#app header #mode{gap:8px}
+}
+@media(max-width:990px) and (min-width:851px){
+ #app header #mode svg,#app header #speed span{display:none}
+ #app header .strip{gap:10px}
+ #app header .tools{gap:6px}
+}
+@media(max-width:850px) and (min-height:561px){
+ #app header{flex-wrap:wrap;height:auto;padding:6px 3vw 8px;gap:6px 8px}
+ #app header .strip{width:100%;order:3;gap:4vw}
+ #app header .tools{gap:10px}
+ #app header #speed,#app header #mode{gap:10px}
+}
+@media(max-width:560px){
+ #app header{padding-inline:2vw;column-gap:4px}
+ #app header .brand{font-size:14px;letter-spacing:0}
+ #app header #mode svg,#app header #speed span{display:none}
+ #app header #mode,#app header #speed{gap:6px}
+ #app header button{font-size:12.5px;padding:0 .5em}
+ #app header .tools button{min-width:27px;min-height:32px}
+ #app header .tools{gap:4px}
+ #app header .strip{gap:4.4vw}
+ #app header .strip svg{display:block}
+}
+@media(max-width:365px){#app header .brand{display:none}#app header .strip{gap:8px}}
+@media(max-height:560px) and (orientation:landscape){
+ #app header{height:42px;gap:5px;flex-wrap:nowrap}
+ #app header button{font-size:12px;padding:0 .4em}
+ #app header .tools,#app header #speed,#app header #mode,#app header .strip{gap:5px}
+ #app header #mode svg,#app header #speed span{display:none}
+}
+#app #scene.stack:not(.tight) #intake{flex-direction:row;gap:7px}
+#app #scene.stack:not(.tight) #intake button{flex-direction:column;gap:3px;font-size:clamp(13px,1.75vw,16px);width:auto;min-width:3.24em;padding:.4em .29em}
+#app #scene.stack:not(.tight) #intake button svg{width:1.8em;height:1.8em}
+#scene.stack:not(.tight) [data-loc=air]{visibility:hidden}
+#scene.tight #directionIn,#scene.tight #directionOut{display:none}
+#app #scene.tight #intake button{min-width:clamp(32px,8.9vw,49px)}
+
+dialog:not([open]){display:none}
+dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-index:1005}
+#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#rotateTip,#startup{position:fixed;z-index:1100;left:50%;transform:translateX(-50%);background:#fffefa;color:#214859;box-shadow:0 8px 25px #11213840;border:1px solid #a1dcd4;border-radius:20px;padding:10px 18px;bottom:8%;font-size:17px;text-align:left;line-height:1.45}
+#rotateTip svg{color:#147b72;margin-right:8px;width:42px;height:42px}
+#rotateTip small{display:block;font-weight:500;color:#576e80;font-size:.84em}
+#rotateTip b{font-size:23px;color:#718d99;margin-left:15px}
+#startup{width:90vw;max-width:425px;bottom:40%}
+@media(max-height:540px){#rotateTip{font-size:14px;padding:6px 12px}}
+@media(orientation:portrait){#rotateTip{display:none}}
+@media(orientation:portrait) and (min-width:700px){
+ #app header{flex-wrap:wrap;height:auto;padding:6px 3vw;gap:6px}
+ #app header .strip{width:100%;order:3;gap:4vw}
+ #app header button{font-size:16px;min-height:44px}
+ #app header .tools button{min-width:44px}
+ #app #scene.dock:not(.tight) #autoList button{min-height:45px;font-size:clamp(15px,2.02vw,20px);padding-inline:.63em}
+ #app #scene.stack:not(.tight) #intake button{min-width:48px;min-height:52px}
+ #app #scene.stack:not(.tight) #vent button{min-height:44px;min-width:62px}
+}
+#cellKey{display:flex;gap:4px;pointer-events:none;flex-wrap:wrap;max-width:calc(var(--size)*3.45);justify-content:center}
+#cellKey span{display:flex;align-items:center;gap:4px;font-size:clamp(11px,1.52vh,18px);font-weight:750;padding:2px 5px;border-radius:9px;background:#fffdf5;color:#18324a}
+#cellKey span:before{content:'';width:.75em;height:.75em;border-radius:50%;background:var(--fill);border:1.5px solid var(--rim)}
+#chips .micro{pointer-events:none}
+#chips .micro .symbol{visibility:hidden}
+#chips .micro .orb{border-width:4px;background:var(--t);box-shadow:none}
+#body [data-loc=cell] .label{pointer-events:none}
+#app header #clear:enabled{color:#994133}
+#app button:focus-visible{outline:3px solid #e1a337;outline-offset:2px}
+@media(orientation:portrait) and (min-width:700px){
+ #app header .tools,#app #scene.dock.autoScene #autoList,#app #scene #intake{gap:8px}
+ #app #scene.stack #intake button,#app #scene.stack #vent button,#app #metabolism button{font-size:17px;min-height:44px}
+ #app header button{font-size:17px}
+}
+</style></head>
+<body>
+<div id="startup" role="status">正在開啟教材… 若停在這裡，請改用 Safari 開啟教材網址。</div>
+<button hidden id="rotateTip" aria-label="建議直式講解，點一下繼續橫式"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="18" y="6" width="24" height="36" rx="4" fill="#d9f6ed"/><path d="M28 37h4M14 34Q2 28 8 15L13 10M5 10h8v8"/></svg><span>建議轉成直式，方便指著講解<small>橫式也可以直接操作</small></span><b>×</b></button>
+<div id="app">
+<header><div class="brand"><svg viewBox="0 0 48 48"><path d="M21 25C3-6-5 35 14 34Q22 34 27 17C36-3 54 31 35 34Q27 36 21 25" fill="none" stroke="#286b72" stroke-width="6"/><circle cx="13" cy="34" r="7" fill="#ff878b" stroke="#fff" stroke-width="2"/><circle cx="32" cy="13" r="6" fill="#53cfb5" stroke="#fff" stroke-width="2"/></svg>氮廢何來何去？</div>
+<div id="mode" class="seg" role="group" aria-label="演示方式"><button id="watch" data-icon="play" aria-pressed="true">自動演示</button><button id="hands" data-icon="hand" aria-pressed="false">手動演示</button></div>
+<div class="strip">
+<button id="play"></button><i class="sep"></i>
+<div class="seg" id="speed" role="group" aria-label="血流速度"><span>血流</span><button>慢</button><button>中</button><button>快</button></div>
+<i class="sep"></i><button id="names" data-icon="eye"><span>全部標示</span></button></div>
+<div class="tools"><button id="undo" data-icon="undo" aria-label="復原"><span>復原</span></button><button id="clear" data-icon="reset" aria-label="重來"><span>重來</span></button><button id="help" data-icon="help" aria-label="操作說明"><span>操作說明</span></button></div></header>
+<main>
+<section id="scene" aria-label="人體演示板">
+<svg id="body" viewBox="0 0 860 980" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg id="flow" viewBox="0 0 860 980" aria-hidden="true"></svg><svg id="renalFX" viewBox="0 0 860 980" aria-hidden="true"></svg><div id="chips"></div><div id="effects"></div>
+<svg id="airDots" style="position:absolute;inset:0;width:100%;height:100%;transform:none" viewBox="0 0 860 980" aria-hidden="true"></svg>
+<svg id="thermal" viewBox="0 0 860 980" aria-hidden="true">
+<defs>
+ <radialGradient id="warm"><stop stop-color="#ffca42" stop-opacity=".92"/><stop offset=".6" stop-color="#ff753a" stop-opacity=".58"/><stop offset="1" stop-color="#ff4837" stop-opacity="0"/></radialGradient>
+ <g id="steamGlyph" stroke-linejoin="round" fill="none" stroke-linecap="round">
+  <path id="squiggle" d="M-20 15C-34 0-10-6-21-23 M0 11C-16-7 14-14 0-35 M20 15C6 0 30-6 19-23" stroke="#fff1d6" stroke-width="9"/>
+
+  <path d="M-20 15C-34 0-10-6-21-23 M0 11C-16-7 14-14 0-35 M20 15C6 0 30-6 19-23" stroke="#f54434" stroke-width="5.5"/>
+ </g>
+</defs>
+<g id="energyFX" visibility="hidden"><circle id="glow" r="93" fill="url(#warm)"/><g id="rays" stroke="#ff7d28" stroke-width="6" stroke-linecap="round"></g>
+<path id="skinGlow" stroke="#ff5c38" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g id="steam"><use href="#steamGlyph"/><use href="#steamGlyph"/><use href="#steamGlyph"/></g></g>
+<g id="chain" visibility="hidden" stroke-linecap="round"></g>
+</svg>
+<div class="actions float" id="intake"><button id="rice">吃飯</button><button id="egg">吃蛋</button><button id="drink">喝水</button></div>
+<canvas id="particles" aria-hidden="true" hidden></canvas><div id="autoList" class="float" role="group" aria-label="物質開關"></div><div class="actions float" id="vent"><button id="autoBreath">呼吸</button><button id="inhale">吸氣</button><button id="exhale">吐氣</button></div>
+<div id="cellKey" class="float" hidden></div><div class="float" id="metabolism">
+<button class="key" id="react" hidden>呼吸作用</button>
+<button class="key" id="make" hidden>合成蛋白質</button>
+<button class="key" id="old" hidden>分解蛋白質</button>
+</div>
+<button class="float key" id="convert" hidden>轉成尿素</button><button class="float key" id="pee" hidden>排尿</button>
+<div id="danger" class="float" hidden><span></span><div class="meter"><i></i><i></i><i></i></div><small>快把氨送到肝臟</small></div>
+<div id="signal" class="float" role="status" hidden></div><div id="cue" role="status" hidden></div>
+</section></main></div>
+<div id="alarm"></div>
+<dialog id="failure"><h2>氨中毒，生命停止</h2><p>氨已隨血液繞了三圈。想一想，哪個器官能將氨轉成毒性較低的尿素？</p><form method="dialog" class="row"><button id="retry" class="primary">重試這一段</button><button id="again" class="secondary">從頭開始</button></form></dialog>
+<dialog id="modal"><h2>輪流操作，講給同學聽</h2>
+<div id="demoHelp"><p>每次最多比較三種物質。點「呼吸」、「吃飯」或物質名稱，就能開始觀察。每種只標一顆代表粒子。再次點選可關閉，按「重來」可全部清空。</p>
+<p>觀察肺裡與流入肺部的血液，哪裡的氧氣較多？再看看氧氣如何擴散到微血管，經肺靜脈回到心臟。</p>
+<p>小腸吸收的葡萄糖先送到肝臟。一部分轉成肝糖儲存，其餘隨血液供應組織，包括肺的細胞。</p>
+<p>一起開啟氧氣和葡萄糖，可以看細胞釋出能量、體表散熱。一起開啟水和尿素，可以看尿液形成與排出。</p>
+<small>顆粒疏密表示相對含量，擴散的方向由分壓差等因素決定。細線表示微血管，肺組織由體循環分支供應養分。各開關只顯示選定的路徑，沒有顯示的物質仍可能參與反應。</small></div>
+<div id="tutorial"><p>點「吃飯」、「吃蛋」或「喝水」。想跳過消化，先點小腸就能直接選養分。吸氣、吐氣要輪流按。</p>
+<p>點器官，物質會沿血流送達。也可以暫停後拖曳。二氧化碳要從肺循環送到肺，其他物質從體循環送到對應部位。</p>
+<p>吃蛋後，將胺基酸送到組織細胞，按「合成蛋白質」，再按「分解蛋白質」。</p>
+<p>細胞振動代表呼吸作用釋出能量，紅色波紋代表部分能量以熱的形式從體表散失。</p>
+<p>點系統名稱看功能。雙腎同步顯示同一種物質，代表兩側都參與尿液形成。用上方的標示按鈕切換文字多寡。</p>
+<p><b>氨的挑戰</b>　氨進入血液後，請在繞完三圈前送到肝臟。按暫停可停下來講解。三圈是演示規則，人體沒有固定的中毒圈數。</p>
+<small>冒出的細胞示意蛋白質參與組織生長與修補。分解時省略蛋白質先分解為胺基酸、再脫胺產生氨的步驟，細胞縮回不代表細胞死亡。本圖簡化了血管分支、消化道和氮的運送。吸氣時胸腔擴大，肺隨之擴張，肺內氣壓下降，空氣流入。尿素的毒性比氨低。尿素在血液中就已溶於水，腎臟持續形成尿液。棋子到齊才播放動畫，尿液顏色是示意色。</small></div>
+<form method="dialog" class="row"><button class="primary">知道了</button></form></dialog>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),S=$('body');
+const icons={book:'M12 6Q7 2 2 5V19Q7 16 12 20Q17 16 22 19V5Q17 2 12 6V20',hand:'M7 12V5a1.6 1.6 0 0 1 3.2 0v6V3.5a1.6 1.6 0 0 1 3.2 0V11 5a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7.4 7.4 0 0 1-13.5 4L2 13a1.9 1.9 0 0 1 3-2l2 2',undo:'M9 4L3 10L9 16 M3 10H14Q21 10 21 16V20',reset:'M3 4V10H9M3 10A9 9 0 1 1 5 18',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8Q12 12.3 12 14M12 17v.2',pause:'M8 5V19M16 5V19',play:'M6 4L20 12 6 20Z',talk:'M21 11Q21 19 12 19H9L4 22V16Q2 14 2 11Q2 3 12 3Q21 3 21 11ZM7 11h.1M12 11h.1M17 11h.1',hint:'M8 17Q8 15 6 13A7 7 0 1 1 18 13Q16 15 16 17ZM10 21H14',eye:'M1.5 12Q12-3 22.5 12Q12 27 1.5 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0'};
+const icon=n=>'<svg aria-hidden="true" class="ui" viewBox="0 0 24 24"><path d="'+icons[n]+'" stroke-width="'+(n==='pause'?4:2)+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)));
+const line=(d,c,w,attrs='')=>`<path fill="none" d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${attrs}/>`;
+const path=(d,c,edge='none',w=4)=>`<path d="${d}" fill="${c}" stroke="${edge}" stroke-width="${w}"/>`;
+const el=(x,y,rx,ry,c,attrs='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" ${attrs}/>`;
+const wrap=(content,x=0,y=0,s=1,attr='')=>`<g transform="translate(${x} ${y}) scale(${s})" ${attr}>${content}</g>`;
+const pair=html=>html+'<g transform="scale(-1 1)">'+html+'</g>';
+const navy='#393551',peach='#ffb383';
+const smile=(x,y,z=1)=>wrap(pair(el(-18,0,4,6,navy)+el(-18,-2,1.5,1.6,'white')+el(-28,7,6,3.6,'#ff8f8d','opacity=".86"'))+line('M-6 5Q0 13 6 5',navy,3.2),x,y,z);
+const foodIcon=k=>`<svg viewBox="-38 -38 76 76" stroke-linejoin="round">${k==='rice'?path('M-30 1Q-35-16-23-15Q-18-29-8-24Q-1-34 9-25Q23-28 25-16Q37-12 31 3Z','#fffef8',navy,3.6)+line('M-14-14l4 1M4-17l3 2M14-7l3 1M-4-6l4-1','#d4c4bb',3)+path('M-32 0H32Q28 29 0 29Q-28 28-32 0Z','#7aceea',navy,4)+line('M-26 8H27','#d6fbff',4)+line('M-11 30H11',navy,5):k==='egg'?path('M-23 23C-43 4-14-37 3-33C20-31 41 9 23 26Q-2 42-23 23Z','#fffdf4',navy,4)+el(1,6,16,17,'#ffb12d','stroke="#ef883e" stroke-width="2"')+el(-5,0,5,3,'#ffe996'):path('M0-33C-7-21-29 3-24 17Q-13 40 13 29Q40 13 0-33Z','#72d5ff',navy,4)+line('M-14 9Q-15 18-7 20','#ebffff',6)}</svg>`;
+const foods={rice:['白飯','澱粉','g'],egg:['雞蛋','蛋白質','a'],drink:['水','水','h']};
+const art={
+air:line('M-48-12H10C38-12 22-44 10-29M-40 3H43Q64 3 55-16Q47-27 38-17M-50 19H13Q35 19 27 33Q21 43 12 34','#5197c2',8),
+out:path('M0-39Q-9-23-22-4A26 26 0 1 0 22-4Q9-23 0-39Z','#ffffffbb','#aba89b',3),
+};
+const names={mouth:'嘴巴',lung:'肺',heart:'心臟',liver:'肝臟',gut:'小腸',cell:'組織細胞',kid:'腎臟',bladder:'膀胱',air:'外界空氣',out:'體外'};
+const maps=[null,
+{air:[248,34,.55],lung:[430,293,1.19],heart:[430,457,.9],liver:[280,488,.91],cell:[675,593,1],gut:[181,644,.92],kid:[430,764,1.05],bladder:[430,858,1.02],out:[430,943,.78]}];
+const lanesByMap=[null,
+['M430 355C614 355 614 457 430 457','M430 457C520 457 583 517 583 590S520 723 430 723','M430 723C340 723 277 663 277 590S340 457 430 457','M430 457C246 457 246 355 430 355']];
+const torso=[null,
+path('M303 99C313-18 499-33 518 92C526 148 503 193 465 210V242C608 250 786 278 786 392V899Q786 906 779 906H101Q94 906 94 899V392C94 283 238 255 366 242V210Q339 199 321 179L364 151H301L304 126H283Q272 126 279 117Z','#fff4e9','#ebd5c8',3)];
+const map=1;let spots,tracks,lengths,cache,arrows,scale=1,ox=0,oy=0;
+const tube=(d,blue,w=27,attrs='')=>line(d,blue?'#327ab5':'#cf5061',w+4)+line(d,blue?'#66b9f2':'#fe8388',w,attrs)+line(d,blue?'#8ed2ff':'#ffa291',w*.45,'pointer-events="none"');
+const pipe=(d,id)=>line(d,map?'#987ab7':'#9974bf',14)+line(d,map?'#dabbea':'#d7b5ef',8,id?'id="'+id+'"':'');
+const systems={
+ lung:pair(path('M-10-39C-20-91-79-4-79 35Q-78 50-61 47L-25 40Q-9 39-9 18Z','#9edce1','#5798ac',4)+line('M0-19Q-12-2-39 10M-29 5L-31 23','#659bc7',10)+line('M0-19Q-12-2-39 10M-29 5L-31 23','#effaff',4))+line('M0-51V-18','#699dc7',20)+line('M0-54V-19','#b8e3ff',13),
+ heart:path('M-17-32L-18-44L-3-46L0-29L15-45L29-40L24-33Q46-21 44 13Q44 64 1 50C-58 33-55-8-38-20L-37-41Z','#ee7978','#a7394c',4)+line('M-29-8Q-33 6-24 14','#ffc7ae',7),
+ gut:line('M-41-66H47Q66-66 66-48V-37Q66-16 47-16H-44Q-64-16-64 4V15Q-64 34-44 34H43Q61 34 61 55V68H-44','#d79a58',26)+line('M-41-66H47Q66-66 66-48V-37Q66-16 47-16H-44Q-64-16-64 4V15Q-64 34-44 34H43Q61 34 61 55V68H-44','#ffda95',18),
+ liver:path('M-73 25Q-70-43-10-43Q44-43 69-25C86-4 34 16 4 13Q-15 14-47 38Q-73 55-73 25Z','#b45952','#7e3d40',5)+path('M14-41Q24-8 6 13C31 14 85-3 69-25Q49-38 14-41','#df7968','#803d4b',4)+line('M-55-6Q-45-28-18-30','#ffc6a8',8),
+ kid:pair(path('M-32-41C-70-58-87-13-73 22C-60 55-25 54-19 31C-16 19-33 10-30 0C-29-8-2-24-32-41Z','#b9a5de','#826bb0',4)+line('M-61-12Q-57-31-44-32','#f2dafa',7)),
+ bladder:path('M-44-7C-43-33-2-31 0-31C14-31 44-31 44-6C44 20 18 32 0 37Q-44 26-44-7Z','#d0bfee','#976db3',4)+line('M-29-11Q-23-20-10-20','#fff1ff',6),
+ cell:'<defs><clipPath id="lens"><circle r="101"/></clipPath></defs>'+
+ el(0,0,104,104,'#ddf6ef','stroke="#368f85" stroke-width="3"')+
+ '<g clip-path="url(#lens)">'+el(0,0,101,101,'#a4dacb')+
+ [[0,-80],[57,-57],[80,0],[57,57],[0,80],[-57,57],[-80,0],[-57,-57]].map(([x,y],i)=>wrap(
+ ([0,3,5].includes(i)?'<g class="sprout" transform="scale(0)">':'<g>')+
+ el(0,0,31,31,'#fffcee','stroke="#449d91" stroke-width="3"')+el(-x*.075,-y*.075,9,9,'#318e88')+el(-x*.075-2,-y*.075-3,2.5,2.5,'#93dfcc')+'</g>',x,y)).join('')+
+ el(0,0,49,49,'#fffbee','stroke="#308f82" stroke-width="4"')+el(21,-23,14,14,'#2f9d91')+el(17,-28,4,4,'#72c8b8')+'</g>'
+};
+const tag=(s,x,y,c,edge)=>'<g class="systemTag" transform="translate('+x+' '+y+')"><rect x="-68" y="-24" width="136" height="46" rx="14" fill="'+c+'" stroke="'+edge+'" stroke-width="3"/><text y="8">'+s+'</text></g>';
+const arrow=(x,y,angle,len,c,w=7)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+line('M0 0H'+(len-10),c,w)+path('M'+len+' 0l-14-10v20Z',c,c,1)+'</g>';
+const ring=(d,i)=>line(d,'#bc4958',i===0||i===3?41:49)+line(d,'#ea7177',i===0||i===3?35:43,'id="lane'+i+'"')+line(d,'#f48783',i===0||i===3?21:28);
+
+function draw(){
+spots=maps[map];let tracksD=lanesByMap[map];
+let offset=map?-28:0;
+let digestive=map?'M335 170H383Q396 170 396 184V232Q396 265 334 278Q143 304 143 399V583':'M361 111H389Q414 111 414 146Q414 174 371 207C323 248 338 412 363 468Q377 498 430 529';
+let air=map?'M248 34Q231 88 279 119Q298 112 320 112H416Q430 112 430 127V355':'M190 65Q260 65 342 88L387 88Q432 88 432 142V250';
+let xk=spots.kid[0],xb=spots.bladder[0];
+const ureter=k=>map?'M'+(430+k*31)+' 765Q'+(430+k*16)+' 790 '+(430+k*12)+' 858':'M'+(xk+24*k)+' 696 C'+(xk+24*k)+' 737 '+(xb+16*k)+' 758 '+(xb+16*k)+' 812';
+let renal=ureter(1),exit='M'+xb+' '+spots.bladder[1]+'V943';
+let branches=map?line('M232 630H302','#f1ad29',10)+line('M232 663H302','#f1ad29',10):tube('M430 566Q421 630 322 661',true,15,'id="absorb"');
+let labels={air:[0,-34],lung:[0,10],heart:[0,12],gut:[0,8],liver:[-8,4],cell:[0,-113],kid:[0,7],bladder:[0,10],out:[83,10]};
+S.innerHTML=`<g stroke-linejoin="round">${torso[map]}</g>
+<g id="foodPath" opacity="${map?1:0}">${line(digestive,map?'#d79a58':'#cd8269',map?18:15)}${line(digestive,map?'#ffda95':'#ffcf9d',map?12:10,'id="digest"')}</g>
+${map?line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#619fae',23)+line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#b8e6ea',17)+line(air,'transparent',2,'id="airway"')+'<g id="directionIn">'+arrow(198,112,5,66,'#71cbf9',5)+'</g><g id="directionOut" opacity="0">'+arrow(264,118,185,66,'#9bbefa',5)+'</g>'+arrow(264,182,-14,48,'#ffc94c',5):line(air,'#9bd6ed',11,'opacity=".56"')+line(air,'#459fca',5,'id="airway" stroke-dasharray="5 14"')}
+${branches}${tracksD.map((d,i)=>map?ring(d,i):tube(d,i>1,26,'id="lane'+i+'"')).join('')}
+${line(renal,'transparent',1,'id="uRoute"')}${[1,-1].map(k=>pipe(ureter(k))).join('')}${pipe(exit,'exit')}
+${Object.entries(spots).map(([id,[x,y,z]])=>{let [tx,ty]=labels[id],w=names[id].length*31+24;return `<g class="station" data-loc="${id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${names[id]}"><ellipse class="halo" rx="${84*z}" ry="${65*z}"/><g transform="scale(${z})" stroke-linejoin="round"><g class="art">${map&&systems[id]?systems[id]:art[id]}</g></g><g class="label" transform="translate(${tx} ${ty})"><rect fill="transparent" x="${-w/2}" y="-30" width="${w}" height="42"/><text>${names[id]}</text></g></g>`}).join('')}
+<g class="station" role="button" tabindex="0" data-loc="mouth" transform="translate(${offset} ${map?57:0})" aria-label="嘴巴"><ellipse class="halo" cx="361" cy="111" rx="34" ry="27"/><g class="art">${map?el(355,106,54,32,'transparent'):path('M354 104Q369 108 378 101Q373 121 359 117Z','#a34654','#673a48',3)+line('M360 114L366 113','#ff9096',3)}</g></g>
+${map?'<g pointer-events="none">'+arrow(384,370,-90,37,'#516d89')+arrow(409,331,90,40,'#239eaa')+arrow(450,331,90,40,'#239eaa')+arrow(477,370,-90,37,'#516d89')+arrow(238,630,0,49,'#ef9c0d')+arrow(238,663,0,62,'#ef9c0d')+arrow(384,714,90,27,'#a16cbd')+arrow(476,714,90,27,'#a16cbd')+'</g>':''}
+<g class="label" pointer-events="none">
+<text class="minor" x="430" y="412">肺循環</text><text class="minor" x="430" y="623">體循環</text>
+<text class="fine" x="430" y="808">輸尿管</text><text class="fine" x="430" y="902">尿道</text></g>
+<path class="renalLead label" d="M308 780H332L359 766" fill="none" stroke="#a48bc5" stroke-width="3" pointer-events="none"/><path class="label" d="M554 290H526L504 304" stroke="#59adbc" stroke-width="3" fill="none" pointer-events="none"/><g class="label systemNames">${tag('消化系統',151,410,'#ffebc8','#dfa45a')+tag('呼吸系統',622,290,'#d0f3f7','#59adbc')+tag('循環系統',430,568,'#ffdcd9','#de777b')+tag('泌尿系統',240,780,'#eae2ff','#a48bc5')}</g>`;
+tracks=tracksD.map((_,i)=>$('lane'+i));lengths=tracks.map(p=>p.getTotalLength());
+cache=tracks.map((p,i)=>{
+ const pts=Array.from({length:101},(_,j)=>p.getPointAtLength(lengths[i]*j/100));
+ return Array.from({length:501},(_,j)=>{
+  let k=Math.min(99,Math.floor(j/5)),a=pts[k],b=pts[k+1],t=j/5-k;
+  return [a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI]
+ })
+});
+$('flow').textContent='';
+arrows=[];tracks.forEach((p,i)=>{let n=Math.round(lengths[i]/80);for(let j=0;j<n;j++){let e=document.createElementNS(S.namespaceURI,'path');e.setAttribute('d','M-6 -7L3 0 -6 7');e.setAttribute('fill','none');e.setAttribute('stroke',map?'#af3647':'white');e.setAttribute('stroke-width','5');e.setAttribute('stroke-linejoin','round');e.setAttribute('stroke-linecap','round');e.setAttribute('transform','translate(-100 -100)');$('flow').append(e);arrows.push({e,i,j,n})}});
+lastArrow=-100;clearTraces();measure();render()}
+function point(d){let i=Math.floor(d)%4,t=(d%1)*500,j=Math.floor(t),a=cache[i][j],b=cache[i][Math.min(500,j+1)];return [a[0]+(b[0]-a[0])*(t-j),a[1]+(b[1]-a[1])*(t-j),a[2]]}
+function nearest(x,y){let dist=Infinity,d=0;for(let i=0;i<4;i++)for(let j=0;j<500;j+=2){let a=cache[i][j],v=Math.hypot(a[0]-x,a[1]-y);if(v<dist){dist=v;d=i+j/500}}return {dist,d}}
+function stationD(k){if(k==='lung')return 0;if(k==='kid')return 2;if(k==='gut')return map?nearest(300,663).d:nearest(322,661).d;return nearest(...spots[k]).d}
+function along(id,t){let path=$(id),p=path.getPointAtLength(path.getTotalLength()*t);return [p.x,p.y]}
+
+
+function gutExit(v,t){
+ const p=point(stationD('gut'));
+ if(!map)return t<.24?blend(v,along('absorb',0),t/.24):t<.92?along('absorb',(t-.24)/.68):blend(along('absorb',1),p,(t-.92)/.08);
+ return t<.35?blend(v,[242,663],t/.35):blend([242,663],p,(t-.35)/.65)
+}
+
+const kinds={
+ g:['葡萄糖','#f6a3ce','#af246f',.265],o:['氧氣','#8fe8dc','#098679',.33],c:['二氧化碳','#d7dded','#505867',.295],
+ a:['胺基酸','#fff2ad','#c49a2d',.26],
+ fresh:['蛋白質','#fff0a2','#c18e19',.26],old:['蛋白質','#f6eed2','#a48646',.245],
+ n:['氨','#69e6a7','#176648',.44],u:['尿素','#d8eaaa','#678445',.33],
+ h:['水','#89ccff','#206ac9',.42],w:['尿液','#ffda84','#b77a25',.29],
+ rice:['澱粉','#ffb269','#db6516',.32],egg:['蛋白質','#fff8cb','#daa32b',.26],drink:['水','#89ccff','#206ac9',.42]};
+const LAP_LIMIT=3,periods=[12000,7200,4400],targets={o:'cell',a:'cell',g:'cell',c:'lung',n:'liver',h:'kid',u:'kid'};
+let built=false,historyLog=[],pieces=[],seq=0,chosen=null,paused=false,rate=1,expanded=false,lost=false,labels=0,
+ clock=0,phase=0,task=null,drag=null,cueTimer,previous=0,lastArrow=-100,total=0;
+const active=()=>pieces.find(p=>p.id===chosen),has=(t,l)=>pieces.find(p=>p.t===t&&p.loc===l);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),blend=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
+function create(t,loc,d=0){let p={id:++seq,t,loc,d,laps:0};pieces.push(p);return p}
+function remove(p){pieces=pieces.filter(e=>e!==p)}
+function snap(){return JSON.stringify({expanded,pieces:pieces.filter(p=>p.exited==null),built})}
+function save(){historyLog.push(snap());if(historyLog.length>90)historyLog.shift()}
+function restore(v){let s=JSON.parse(v);built=s.built;expanded=s.expanded;pieces=s.pieces;task=drag=chosen=null;lost=false;paused=false;say('');clearTraces();render()}
+function reset(){built=false;pieces=[];task=drag=chosen=null;lost=paused=expanded=false;historyLog=[];say('');clearTraces();render()}
+function say(text,ms=2350){clearTimeout(cueTimer);$('cue').hidden=!text;$('cue').textContent=text;cueTimer=setTimeout(()=>$('cue').hidden=true,ms)}
+function pulse(loc){let e=S.querySelector('[data-loc="'+loc+'"]');if(!e||loc==='lung')return;e.classList.remove('tap');e.getBoundingClientRect();e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),410)}
+function begin(kind,extra={}){save();chosen=null;paused=false;say('');task={kind,at:clock,...extra}}
+function finish(){task=null;chosen=null;render()}
+function breathe(out){
+ if(task||lost||out!==expanded)return;
+ begin(out?'exhale':'inhale');
+ task.p=out?has('c','lung'):null;
+ task.airStarted=false;render()
+}
+function eat(k,quick=false){
+ if(task||lost)return;
+ begin('eat',{food:k,quick});task.p=create(quick?foods[k][2]:k,quick?'gut':'mouth');pulse(quick?'gut':'mouth');render()
+}
+function transfer(loc,set){
+ if(task||lost||!set.length)return;
+ begin('carry',{loc,set,d:stationD(loc)});render()
+}
+function metabolic(op){
+ if(task||lost)return;
+ const g=has('g','cell'),o=has('o','cell'),a=has('a','cell'),n=has('n','liver');
+ const nitrogen=pieces.some(p=>p.t==='n');
+ if(op==='old'){
+   if(!built||nitrogen)return;
+   begin('old',{loc:'cell'});task.p=create('old','cell');task.set=[task.p];render();return
+ }
+ let set={react:[g,o],make:[a],convert:[n]}[op];
+ if(!set||!set.every(Boolean)||op==='make'&&built)return;
+ begin(op,{slot:pieces.filter(p=>p.loc==='cell').indexOf(g),set,loc:op==='convert'?'liver':'cell'});render()
+}
+function kidney(){
+ const h=has('h','kid'),u=has('u','kid');
+ if(!(u&&h)){finish();return}
+ task={kind:'kidney',at:clock,set:[h,u],p:h};
+ chosen=null;paused=false;say('');render()
+}
+function pee(){
+ if(task||lost)return;let p=has('w','bladder');if(!p)return;
+ begin('pee',{p});pieces=pieces.filter(q=>q===p||q.t!=='w'||q.loc!=='bladder');render()
+}
+function pulmonary(d){return d<1||d>=3}
+function checkRoute(p,loc){
+ if(p.loc!=='blood')return '請先讓物質進入血液。';
+ let dest=targets[p.t];
+ if(dest!==loc)return kinds[p.t][0]+'要送到'+names[dest]+'。';
+ if(pulmonary(p.d)!==(p.t==='c'))return p.t==='c'?'等二氧化碳進入肺循環，再拖到肺。':'等'+kinds[p.t][0]+'進入體循環，再拖到'+names[dest]+'。';
+ if(has(p.t,loc))return names[loc]+'已經收到'+kinds[p.t][0]+'了。';
+ return ''
+}
+function put(p,loc,start){
+ if(!p||!loc||task||lost)return;
+ chosen=null;
+ if(p.t==='w'&&p.loc==='bladder'&&loc==='out'){pee();return}
+ let reason=checkRoute(p,loc);
+ if(reason){render();say(reason);return}
+ save();p.loc=loc;p.d=stationD(loc);pulse(loc);say('');
+ if(loc==='cell'&&!paused){p.arrived=clock;task={kind:'carry',loc,start,set:[p],d:p.d,at:clock};render()}
+ else if(loc==='kid')kidney();else render()
+}
+function act(loc){
+ if(automatic){demoOrgan(loc);return}
+ if(lost)return;
+ if(task){if(paused)say('按「繼續」播放動畫。');return}
+ if(active()){put(active(),loc);return}
+ if(loc==='mouth'||loc==='gut'){focusFood(loc==='gut');render();return}
+ if(loc==='air'||loc==='lung'){
+  if(!has('c','lung')&&has('c','blood'))transfer('lung',[has('c','blood')]);
+  else breathe(expanded);
+  return
+ }
+ const set=Object.keys(targets).filter(k=>targets[k]===loc&&!has(k,loc)).map(k=>has(k,'blood')).filter(Boolean);
+ if(set.length){transfer(loc,set);return}
+ if(['out','bladder'].includes(loc)&&has('w','bladder')){pee();return}
+ if(loc==='kid'&&has('w','bladder')&&!has('h','kid')&&!has('u','kid')){say('尿液已經送到膀胱。');return}
+ if(loc==='cell'&&(has('o','cell')&&has('g','cell')||has('a','cell')||built))say('點細胞旁的作用按鈕。');
+ else if(loc==='cell')say('吃蛋後，將胺基酸送到組織細胞。');
+ else if(loc==='heart')say('心臟推動血液循環。');
+ else if(loc==='kid')say(has('u','kid')?'喝水後再點腎臟。':has('h','kid')?'先把氨送到肝臟，再轉成尿素。':'腎臟可接收水和尿素。');
+ else if(loc==='liver')say(has('n','liver')?'點「轉成尿素」。':'肝臟能將氨轉成尿素。');
+ else say('尿液會沿著輸尿管進入膀胱。')
+}
+function startBlood(p,loc){p.loc='blood';p.d=stationD(loc);p.laps=0}
+function fail(){
+ lost=true;paused=true;drag=chosen=null;say('');render();$('failure').showModal()
+}
+function update(dt){
+ if(pieces.some(p=>p.exited!=null&&clock-p.exited>=1900)){
+  pieces=pieces.filter(p=>p.exited==null||clock-p.exited<1900);render()
+ }
+ let distance=dt*total/periods[rate];phase+=distance*.36;
+ for(let p of pieces)if(p.loc==='blood'&&(drag&&drag.p)!==p){
+ let k=Math.floor(p.d),gap=Infinity;
+ let moving=(task&&task.kind)==='carry'&&task.set.includes(p);
+ if(moving){
+ const dest=Math.floor(task.d);
+ if(dest===k&&task.d>=p.d)gap=(task.d-p.d)*lengths[k];
+ else if(dest===(k+1)%4)gap=(1-p.d+k)*lengths[k]+(task.d-dest)*lengths[dest];
+ }
+ const delta=moving&&p.t!=='n'?Math.max(distance,dt*total/2750):distance;
+ if(p.t==='n'){
+   p.laps+=Math.min(delta,gap)/total;
+   if(p.laps>=LAP_LIMIT-1e-9){fail();return}
+ }
+ if(moving&&gap<=delta+.001){
+   p.d=task.d;p.loc=task.loc;p.arrived=clock;
+ }else{
+   let left=(1-p.d+k)*lengths[k];
+   p.d=delta<left?p.d+delta/lengths[k]:((k+1)%4)+(delta-left)/lengths[(k+1)%4]
+ }}
+ const q=task;if(!q)return;let t=clock-q.at,p=q.p;
+ switch(q.kind){
+ case 'eat':{
+ let mid=q.quick?0:2520;
+ if(!q.changed&&t>mid){p.t=foods[q.food][2];p.loc='gut';q.changed=true;pulse('gut');render()}
+ if(t>mid+1040){startBlood(p,'gut');finish()}break}
+ case 'inhale':case 'exhale':{
+ // Wait for a painted expansion/contraction frame before starting airflow.
+ if(!q.airStarted&&t>=560&&q.sizeShown){
+  q.airStarted=true;q.airAt=clock;if(q.kind==='inhale')q.p=create('o','air');render()
+ }
+ if(q.airStarted&&clock-q.airAt>=1240){
+  expanded=q.kind==='inhale';
+  if(expanded)startBlood(q.p,'lung');else if(q.p){q.p.loc='air';q.p.exited=clock}
+  finish()
+ }
+ break}
+ case 'carry':if(q.set.every(a=>a.loc===q.loc&&clock-a.arrived>(q.loc==='cell'?780:490))){
+ for(let a of q.set)delete a.arrived;
+ pulse(q.loc);
+ if(q.loc==='kid')kidney();else finish()}break;
+ case 'old':
+ if(t>=1180&&!q.changed){q.changed=true;built=false;p.t='n';render()}
+ if(t>=2450){startBlood(p,'cell');finish()}break;
+ case 'make':
+ if(t>=830&&!q.changed){q.changed=true;q.set[0].t='fresh';render()}
+ if(t>=2600){built=true;remove(q.set[0]);finish()}break;
+ case 'react':case 'convert':
+ if(t>440&&!q.changed){q.changed=true;pulse(q.loc);
+ if(q.kind==='react'){q.set[0].t='h';q.set[1].t='c';q.p=q.set[1]}
+ else{q.p=q.set[0];q.p.t='u'}
+ render()}
+ if(t>1920&&q.p.loc!=='blood')startBlood(q.p,q.loc);
+ if(q.kind==='react'){if(t>2440&&q.set[0].loc!=='blood')startBlood(q.set[0],q.loc);if(t>3840)finish()}
+ else if(t>1920)finish();break;
+ case 'kidney':
+ if(t>=1050&&!q.changed){q.changed=true;p.t='w';render()}
+ if(t>=3950){for(let a of q.set)if(a!==p)remove(a);p.loc='bladder';finish()}break;
+ case 'pee':if(t>1180){p.loc='out';p.exited=clock;finish()}break
+ }
+}
+function frame(now){
+ let dt=clamp(now-previous,0,520);previous=now;
+ if(!paused&&!lost&&!document.hidden&&!$('modal').open){
+ if(automatic){demoTime+=dt*7200/periods[rate];phase+=dt*total/periods[rate]*.36}
+ else while(dt>0&&!lost){let part=Math.min(dt,24);clock+=part;update(part);dt-=part}
+ const frameTime=automatic?demoTime:clock;if(frameTime-lastArrow>48){lastArrow=frameTime;for(let {e,i,j,n} of arrows){let a=point(i+(j/n+phase/lengths[i])%1);let cover=Object.entries(spots).some(([k,[x,y,r]])=>{
+ if(!['lung','heart','kid','cell','liver'].includes(k))return false;
+ const u=k==='heart'?57:k==='cell'?70:80,v=k==='heart'?54:k==='cell'?74:k==='liver'?40:60;
+ return ((a[0]-x)/(u*r))**2+((a[1]-y)/(v*r))**2<1
+ });
+ if(map&&((a[1]<379&&Math.abs(a[0]-430)<65)||(a[1]>684&&Math.abs(a[0]-430)<61)||(a[0]>512&&a[1]>535&&a[1]<647)))cover=true;
+ e.style.visibility=cover?'hidden':'visible';e.setAttribute('transform','translate('+a[0]+' '+a[1]+') rotate('+a[2]+')')}}
+ if(automatic){if(demos.size)demoPaint()}else{if(pieces.length||task)paint();paintTraces()}}
+ requestAnimationFrame(frame)
+}
+
+
+let tokenSize=43,sx=1,quickFood=false;
+function place(el,x,y){
+ let a=ox+x*sx,b=oy+y*scale,w=el.offsetWidth/2,h=el.offsetHeight/2;
+ el.style.left=clamp(a,w+2,$('scene').clientWidth-w-2)+'px';el.style.top=clamp(b,h+2,$('scene').clientHeight-h-2)+'px'
+}
+function measure(){
+ let r=$('scene').getBoundingClientRect(),phone=r.width<=560||r.width<745&&r.height>r.width*1.15;
+ let dock=phone||r.width/r.height<1.10;
+ let spare=dock&&automatic?(phone?110:77):0;
+ $('scene').classList.toggle('dock',dock);
+ $('scene').classList.toggle('tight',phone);$('scene').classList.toggle('autoScene',automatic);
+ scale=Math.min(r.width/(dock?724:automatic?1010:780), (r.height-spare)/980);
+ sx=scale;
+ scale=Math.min(sx*1.39,(r.height-spare)/980);
+ const lens=S.querySelector('[data-loc="cell"] .art').parentNode;
+ lens.setAttribute('transform','scale(1 '+sx/scale+')');
+ S.querySelector('[data-loc="cell"] .label').setAttribute('transform','translate(0 '+(-116*sx/scale)+')');
+ S.querySelectorAll('.station text,.systemTag text,.fine,.minor').forEach(e=>{
+ e.style.transformOrigin='center';e.style.transformBox='fill-box';e.style.transform='scaleY('+sx/scale+')'
+ });
+ ox=(r.width-860*sx)/2;oy=(r.height-980*scale-spare)/2;
+ $('scene').classList.toggle('stack',phone||ox+202*sx<Math.min(428,scale*470));
+ initParticles();
+ for(let e of [S,$('flow'),$('airDots'),$('renalFX')]){
+   e.setAttribute('preserveAspectRatio','none');e.style.width=860*sx+'px';e.style.height=980*scale+'px';e.style.left=ox+'px';e.style.top=oy+'px'
+ }
+ let layer=$('thermal');
+ layer.setAttribute('preserveAspectRatio','none');Object.assign(layer.style,{left:ox+'px',top:oy+'px',width:(860*sx)+'px',height:(980*scale)+'px'});
+ tokenSize=clamp(63*sx,35,74);$('scene').style.setProperty('--size',tokenSize+'px');
+ total=lengths.reduce((a,b)=>a+b,0);layout();paint()
+}
+function layout(){
+ let w=$('scene').clientWidth,phone=$('scene').classList.contains('tight'),stack=$('scene').classList.contains('stack'),wide=w/scale>1130;
+ const meal=$('intake'),air=$('vent'),tip=map?(stack?184:209):264;
+ const noseY=phone?58:89;
+ place(air,(phone?(map?260:248):map?97:132)-air.offsetWidth/(2*sx),noseY);
+ let foodTop=phone?139*scale:Math.max((map?(stack?186:181):140)*scale,parseFloat(air.style.top)-oy+air.offsetHeight/2+(phone?21:25));
+ place(meal,(phone&&map?Math.max(4+meal.offsetWidth/2,ox+173*sx)-ox:((phone?171:tip)*sx-meal.offsetWidth/2))/sx, (foodTop+meal.offsetHeight/2)/scale);
+ if(stack&&!phone){
+   place(air,243-air.offsetWidth/(2*sx),85);
+   place(meal,231-meal.offsetWidth/(2*sx),180);
+ }
+ if(automatic){
+  let list=$('autoList');
+  if($('scene').classList.contains("dock"))place(list,430,980+(list.offsetHeight/2+9)/scale);
+  else place(list,Math.max(838,(map?776:787)+(list.offsetWidth/2+10)/sx),stack?391:458)
+ }
+ for(let [id,x,y] of [
+ ['convert',map?116:110,map?720:680],['pee',map?638:640,886],
+ ['danger',phone?722:wide?907:734,phone?85:map?380:351]]){
+ let e=$(id);if(!e.hidden)place(e,x,y)}
+ const key=$('cellKey');
+ if(!key.hidden)place(key,674,593-((labels===0?140:110)*sx+key.offsetHeight/2)/scale);
+ const group=$('metabolism');
+ group.classList.toggle('tight',!wide);
+ const compact=phone||w-ox-787*sx<group.offsetWidth+22;
+ group.classList.toggle('compact',compact);
+ if(compact)place(group,Math.max(675,495+(group.offsetWidth/2+6)/sx),707+(group.offsetHeight/2+8)/scale);
+ else place(group,787+(group.offsetWidth/2+15)/sx,600);
+ if(!$('pee').hidden&&compact)place($('pee'),260,880);
+ if(!$('signal').hidden)place($('signal'),+$('signal').dataset.x,+$('signal').dataset.y)
+}
+const airNodes=[];
+for(let i=0;i<8;i++){let e=document.createElementNS(S.namespaceURI,'circle');e.setAttribute('r',i%2?4:6);$('airDots').append(e);airNodes.push(e)}
+function ventilation(q,t){
+ let out=(q&&q.kind)==='exhale',moving=out||(q&&q.kind)==='inhale',f=moving?smooth(t/540):(expanded?1:0);
+ let size=.96+.205*(out?1-f:f);
+ let airflow=moving&&q.airStarted;
+ if(moving&&t>=540)q.sizeShown=true;
+ let progress=airflow?clamp((clock-q.airAt)/1240):0;
+ if(map){
+   const arrow=airflow?out?'directionOut':'directionIn':'';
+   for(let id of ['directionIn','directionOut']){let val=id===arrow?'1':'0';if($(id).getAttribute('opacity')!==val)$(id).setAttribute('opacity',val)}
+ }
+ let layer=$('airDots');
+ if(!airflow){layer.style.display='none';return size}
+ layer.style.display='';
+ airNodes.forEach((el,i)=>{
+  let s=clamp((progress*1.36-i*.05)/.99);
+  let a=along('airway',(out?1-s:s)*(map?.86:1));
+  el.setAttribute('cx',a[0]+Math.sin(i*11.8)*7);el.setAttribute('cy',a[1]+Math.cos(i*4.1)*7);
+  el.setAttribute('opacity',.85*Math.sin(s*Math.PI)**.35);el.setAttribute('fill',out?'#555b68':'#10b4a3')
+ });
+ return size
+}
+function alarm(){
+ let p=has('n','blood'),frame=$('alarm'),danger=$('danger');
+ if(!p){frame.classList.remove('active');frame.style.opacity=0;danger.hidden=true;return}
+ let lap=Math.min(2,Math.floor(p.laps)),wave=reduced?.7:.5-.5*Math.cos(clock*6.283/[1750,1060,660][lap]);
+ frame.classList.add('active');
+ let m=Math.min(innerWidth,innerHeight);
+ frame.style.opacity=String([.42,.59,.74][lap]+wave*.25);
+ frame.style.setProperty('--rimSize',m*[.004,.014,.029][lap]+'px');
+ frame.style.setProperty('--blur',m*[.032,.094,.18][lap]+'px');
+ let name='氨警戒　'+['第一圈','第二圈','第三圈'][lap];
+ if(danger.hidden||danger.querySelector('span').textContent!==name){
+  danger.hidden=false;danger.querySelector('span').textContent=name;layout()
+ }
+ Array.from(danger.querySelectorAll('i')).forEach((e,i)=>e.style.setProperty('--pct',clamp(p.laps-i)*100+'%'))
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function signal(s='',x=430,y=105,cls=''){
+ let e=$('signal');if(e.dataset.last===s+x+','+y+cls)return;
+ e.dataset.last=s+x+','+y+cls;e.textContent=s;e.hidden=!s;e.className='float '+cls;
+ e.dataset.x=x;e.dataset.y=y;if(s)place(e,x,y)}
+function token(p){
+ let e=$('k'+p.id);if(!e){e=document.createElement('button');e.className='token';e.id='k'+p.id;e.dataset.id=p.id;$('chips').append(e)}
+ if(e.dataset.kind!==p.t){
+ let [s,b,edge,r]=kinds[p.t];
+ e.dataset.kind=p.t;e.style.setProperty('--t',b);e.style.setProperty('--edge',edge);e.style.setProperty('--ratio',r);
+ e.innerHTML='<span class="orb"><span class="symbol">'+(p.t==='c'?'二氧<br>化碳':s)+'</span>'+(['n','u'].includes(p.t)?'<span class="hazard">'+(p.t==='n'?'<svg viewBox="0 0 24 24"><path fill="#a5ffc2" d="M5 16C-3 11 2 1 12 1S27 11 19 16L18 21H6Z"/><g fill="#142221"><circle cx="7" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M12 12L10 16H14Z M9 18h2v4H9z M13 18h2v4H13z"/></g></svg>高毒性':'低毒性')+'</span>':'')+'</span>';
+ }
+ e.classList.toggle('selected',chosen===p.id);e.tabIndex=0;e.setAttribute('aria-label',kinds[p.t][0]+'，'+(names[p.loc]||'血液'));return e
+}
+function stoppedPos(p){
+ let group=pieces.filter(q=>q.loc===p.loc),i=group.indexOf(p),[x,y]=p.loc==='mouth'?[map?335:361,map?170:111]:spots[p.loc],row=Math.floor(i/3),len=Math.min(3,group.length-3*row);
+ if(p.loc==='cell'&&['g','o','a'].includes(p.t)){
+   const [dx,dy]={g:[-23,-11],o:[-12,23],a:[23,16]}[p.t];
+   return [x+dx,y+dy*sx/scale]
+ }
+ if(p.loc==='cell'&&group.length>=3){
+   let d=tokenSize/scale*1.04;
+   return [x+((i%2)-.5)*d+(i===2&&group.length===3?d/2:0),y+(Math.floor(i/2)-.5)*d]
+ }
+ if(p.loc==='kid'&&['h','u'].includes(p.t))return [x+(p.t==='h'?-1:1)*Math.max(48,tokenSize*.55/sx),y];
+ if((task&&task.kind)==='react'&&task.changed&&p===task.set[0]&&group.length===1){i=task.slot;len=2}
+ return [x+(i%3-(len-1)/2)*tokenSize*1.18/sx,y-row*tokenSize/scale]
+}
+const svgNS='http://www.w3.org/2000/svg';
+function svgNode(parent,tag,attrs){
+ let e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ parent.append(e);return e
+}
+for(let i=0;i<10;i++)svgNode($('steam'),'use',{href:'#steamGlyph'});
+const steamIcons=[...$('steam').children];
+const rays=Array.from({length:9},(_,i)=>svgNode($('rays'),'path',{d:'M0 -73V-85',transform:'rotate('+(i*40+20)+')'}));
+const strand=svgNode($('chain'),'polyline',{fill:'none',stroke:'#934e24','stroke-width':6,'stroke-linejoin':'round'});
+const beads=Array.from({length:7},(_,i)=>svgNode($('chain'),'circle',{r:7,stroke:'#9d5425','stroke-width':2,fill:['#ffe27a','#fff9de','#ffe051'][i%3]}));
+const fold=[[-31,-10],[-17,-16],[-3,-9],[11,-15],[23,-6],[18,8],[3,9]];
+function pose(e,x,y,z=1,alpha=1){
+ e.setAttribute('transform','translate('+x+' '+y+') scale('+z+')');
+ e.setAttribute('opacity',clamp(alpha))
+}
+function growth(made,elapsedMs,removing=false){
+ const cells=S.querySelectorAll('.sprout');
+ cells.forEach((e,i)=>{
+  const p=clamp((elapsedMs-(removing?2-i:i)*245)/(removing?420:530));
+  const z=removing?1-smooth(p):made?1:reduced?smooth(p):1+2.65*(p-1)**3+1.65*(p-1)**2;
+  const tr='scale('+Math.max(0,z).toFixed(3)+')';
+  if(e.getAttribute('transform')!==tr)e.setAttribute('transform',tr)
+ })
+}
+function cellFX(q,t){
+ const [x,y]=spots.cell,heat=$('energyFX'),station=S.querySelector('[data-loc="cell"]'),cell=station.querySelector('.art');
+ let fire=(q&&q.kind)==='react'&&t>=380;
+ if(fire){
+  const u=t-380,d=reduced?.14:1,edge=map?708:795;
+  heat.setAttribute('visibility','visible');station.classList.add('energized');
+  const boost=smooth(u/210)*(1-smooth((u-1110)/650));
+  let strength=boost*d;
+  cell.style.transform='translate('+(strength*10*Math.sin(u*.051))+'px,'+(strength*8*Math.sin(u*.043))+'px) scale('+(1+strength*(.108+.054*Math.sin(u*.018)))+')';
+  pose($('glow'),x,y,.98+.16*strength,.72*boost);
+  pose($('rays'),x,y,.94+.16*strength,boost);
+  let contact=smooth((u-960)/480)*(1-smooth((u-2660)/630));
+  $('skinGlow').setAttribute('d','M94 846V391Q94 266 366 242M465 242Q766 262 766 392V846');
+  $('skinGlow').setAttribute('opacity',contact*.45);
+  const endpoints=[[797,572],[789,455],[791,681],[755,324],[591,241],[599,928],[211,927],[68,740],[68,538],[79,365],[248,250],[526,72],[388,14]];
+  steamIcons.forEach((e,i)=>{
+   let [ex,ey]=endpoints[i],near=i<3,phase=u-(near?260+i*135:960+(i*149)%570);
+   let f=smooth(phase/(near?850:650)),fade=smooth((phase-(near?1970:1090))/670);
+   let dx=ex<300?-1:ex>695?1:0,dy=ey>900?1:ey<330?-1:0;
+   let tx=near?x+(ex-x)*f:ex+dx*(f-1)*34,ty=near?y+(ey-y)*f:ey+dy*(f-1)*34;
+   pose(e,tx+dx*fade*23+Math.sin(u*.009+i)*5*d,ty+dy*fade*18-fade*12+Math.cos(u*.009+i)*4*d,(near?.38:.22)+.36*f,(near?1:.8)*smooth(phase/390)*(1-fade))
+  });
+ }else if(heat.getAttribute('visibility')==='visible'){
+  heat.setAttribute('visibility','hidden');station.classList.remove('energized');cell.style.transform=''
+ }
+ const making=(q&&q.kind)==='make',aging=(q&&q.kind)==='old',chain=$('chain'),present=automatic?false:built;
+ if(!automatic)growth(present&&!aging,making?t-1210:aging?t:0,aging);
+ if(!making&&!aging&&!present){
+  if(chain.getAttribute('visibility')!=='hidden')chain.setAttribute('visibility','hidden');return
+ }
+ if(!making&&!aging&&chain.dataset.pose==='done'+map&&chain.getAttribute('visibility')==='visible')return;
+ chain.dataset.pose=making||aging?'moving':'done'+map;
+ chain.setAttribute('visibility','visible');
+ const foldRatio=making?smooth((t-60)/820):aging?1-smooth((t-540)/570):1;
+ let anchor=making?smooth((t-1640)/460):aging?0:1;
+ let pts=beads.map((dot,i)=>{
+  let [cx,cy]=blend([(i-3)*15,Math.sin(i*1.7)*9],fold[i],foldRatio);
+  dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);
+  dot.setAttribute('fill',aging?'#dfb682':['#ffe27a','#fff9de','#ffe051'][i%3]);
+  return [cx,cy]
+ });
+ strand.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+ strand.setAttribute('opacity',.1+.9*foldRatio);
+ let alpha=aging?smooth(t/280)*(1-smooth((t-1000)/215)):making?smooth(t/230):1;
+ pose(chain,x+anchor*5,y-57-anchor*8,1-anchor*.37,alpha);
+}
+
+const twins=[-1,1].map(sign=>{
+ let root=svgNode($('renalFX'),'g',{});
+ function card(k){
+  let g=svgNode(root,'g',{}),[name,c,b]=kinds[k],w=k==='h'?48:68;
+  svgNode(g,'rect',{x:-w/2,y:-20,width:w,height:40,rx:13,fill:c,stroke:b,'stroke-width':2.5});
+  svgNode(g,'text',{y:8,'font-size':23}).textContent=name;
+  return g
+ }
+ let h=card('h'),u=card('u'),w=card('w');
+ return {sign,root,h,u,w}
+});
+function renalPaint(q,t){
+ let h=has('h','kid'),u=has('u','kid'),mixing=(q&&q.kind)==='kidney',on=!!(mixing||h||u);
+ S.classList.toggle('working',on);
+ $('renalFX').style.display=on?'':'none';
+ if(!on)return;
+ for(let side of twins){
+  let {sign,root,h:water,u:urea,w:waste}=side;
+  let x=430+sign*49,y=764,m=mixing?smooth((t-240)/840):0,z=clamp(.82/scale,1,1.25);
+  for(let [p,e,dir] of [[h,water,-1],[u,urea,1]]){
+   let enter=p&&p.arrived!==undefined?smooth((clock-p.arrived)/460):1;
+   pose(e,430+(x-430)*enter,723+(41+dir*(mixing?23:0)*(1-m))*enter,z*(1-.27*m),p?enter*(1-m):0)
+  }
+  let f=smooth((t-1910)/1500),a=along('uRoute',f),k=smooth((t-1660)/250);
+  let xx=430+sign*(49+(a[0]-479)*k),yy=y+(a[1]-y)*k;
+  pose(waste,xx,yy,z*(1-.48*k),mixing?smooth((t-890)/410)*(1-smooth((t-3170)/280)):0)
+ }
+}
+function paint(){
+ if(automatic){$('renalFX').style.display='none';S.classList.remove('working','hasMaterial');demoPaint();return}
+ let q=task,t=q?Math.max(0,clock-q.at):0,breath=1,chew=1,full=!!has('w','bladder'),status=null;
+ S.classList.toggle('hasMaterial',pieces.some(p=>p.loc==='cell'));renalPaint(q,t);breath=ventilation(q,t);alarm();cellFX(q,t);
+ if((q&&q.kind)==='eat'&&!q.quick)chew=1+.45*Math.sin(Math.PI*clamp(t/610));
+ if((q&&q.kind)==='kidney')full=t>3270;
+ if((q&&q.kind)==='pee')full=t<200;
+ for(let [k,v] of [['lung',breath],['mouth',chew],['bladder',full?1.14:1]]){
+ let node=S.querySelector('[data-loc="'+k+'"] .art');let style=v===1?'':'scale('+v+')';if(node.style.transform!==style)node.style.transform=style}
+ for(let p of pieces){
+ let node=$('k'+p.id);if(!node)continue;
+ let a=p.loc==='blood'?point(p.d):stoppedPos(p),z=1,opacity=1;
+ let orb=node.firstChild;
+ if(q){
+ if(q.kind==='eat'&&p===q.p){
+ let mid=q.quick?0:2520;
+ if(t<mid){a=along('digest',smooth((t-260)/2130));z=.84+.16*Math.cos(t/240);
+
+ if(t>2340)opacity=1-clamp((t-2340)/180)}
+ else{a=gutExit(spots.gut,smooth((t-mid-530)/510));opacity=q.quick?1:clamp((t-mid)/165)}
+ }
+ if(p===q.p&&['inhale','exhale'].includes(q.kind)){
+ let ex=q.kind==='exhale',f=q.airStarted?smooth((clock-q.airAt)/1190):0;
+ if(q.airStarted)a=along('airway',ex?(map?.875:1)*(1-f):f);
+ }
+  if(q.kind==='carry'&&q.set.includes(p)&&p.loc===q.loc)a=blend(q.start||point(q.d),a,smooth((clock-p.arrived)/(p.loc==="cell"?760:470)));
+ if(q.kind==='water'&&p===q.p)a=blend(spots.cell,point(stationD('cell')),smooth(t/510));
+ if(['react','convert'].includes(q.kind)&&q.set.includes(p)){
+ let s=clamp(t/420),fade=clamp((t-440)/280);
+ if(!q.changed){opacity=1-s;z=1-s*.24}
+ else{opacity=fade;z=.76+fade*.24;
+ if(p===q.p&&p.loc!=='blood')a=blend(a,point(stationD(q.loc)),smooth((t-1420)/500));
+ if(q.kind==='react'&&p===q.set[0]&&p.loc!=='blood')a=blend(a,point(stationD('cell')),smooth((t-1940)/500));
+
+
+ }}
+ if(q.kind==='make'&&p===q.set[0]){
+   opacity=t<830?1-smooth((t-220)/530):smooth((t-830)/230)*(1-smooth((t-1600)/480));
+   z=t<830?1-.34*smooth(t/810):.76+.24*smooth((t-830)/290)-.55*smooth((t-1630)/440);
+ }
+ if(q.kind==='old'&&p===q.p){
+   if(t>1750)a=blend(a,point(stationD('cell')),smooth((t-1750)/700));
+   opacity=t<1180?smooth(t/160)*(1-smooth((t-650)/440)):smooth((t-1180)/250);
+   z=t<1180?1-.3*smooth((t-580)/520):.72+.28*smooth((t-1180)/280);
+ }
+ if(q.kind==='kidney'&&q.set.includes(p)){
+   if(p===q.p&&t>=3290){a=spots.bladder;opacity=smooth((t-3290)/300);z=.6+.4*opacity}
+
+ }
+ if(q.kind==='pee'&&q.p===p)a=along('exit',smooth(t/1120))
+ }
+ if((drag&&drag.p)===p&&drag.moved){a=drag.xy;z=1.05}
+ const inside=p.loc==='cell'&&['g','o','a'].includes(p.t);
+ if(inside){
+  const entering=q&&q.kind==='carry'&&q.set.includes(p);
+  const f=entering?smooth((clock-p.arrived)/290):1;
+  z*=1-f*(1-21*sx/tokenSize);
+  node.classList.toggle('micro',f>.48)
+ }else node.classList.remove('micro');
+ node.style.pointerEvents=p.exited!=null?'none':'';
+ if(p.exited!=null){
+  let f=smooth((clock-p.exited-1050)/850);
+  opacity=1-f;z*=1-.35*f;
+  if(p.t==='c')a=[248-26*f,34];else a=[430,943+9*f]
+ }
+ node.hidden=p.loc==="kid"&&!((q&&q.kind)==="kidney"&&p===q.p&&t>=3290);node.style.transform='translate3d('+(ox+a[0]*sx)+'px,'+(oy+a[1]*scale)+'px,0) translate(-50%,-50%)';
+ orb.style.transform='scale('+z+')';orb.style.opacity=opacity;
+ }
+
+
+ signal()
+}
+const gloss={'消化系統':'食物經消化後，養分由小腸吸收。','呼吸系統':'在肺裡，氧氣進入血液，二氧化碳離開血液。','循環系統':'心臟推動血液，運送氣體、養分和廢物。','泌尿系統':'腎臟形成尿液，經輸尿管送到膀胱，再由尿道排出。'};
+const focusFood=quick=>{
+ quickFood=quick?!quickFood:false;
+ $('intake').classList.toggle('quick',quickFood);
+ for(let k of Object.keys(foods))$(k).innerHTML=foodIcon(k)+(quickFood?kinds[foods[k][2]][0]:{rice:'吃飯',egg:'吃蛋',drink:'喝水'}[k]);
+ if(quickFood)say('選一種物質，直接從小腸吸收。')
+};
+function render(){
+ $('app').classList.toggle('systems',!!map);
+ $('foodPath').style.opacity=map||(task&&task.kind)==='eat'&&!task.quick?1:0;
+ if(!pieces.length)clearTraces();
+ S.classList.toggle('noNames',labels===2);
+ S.classList.toggle('minimal',labels===1);
+ $('names').querySelector('span').textContent=['全部標示','系統標示','隱藏標示'][labels];
+ $('names').title='切換標示多寡';
+ $('play').innerHTML=icon(paused?'play':'pause')+'<span>'+(paused?'繼續':'暫停')+'</span>';
+ Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',rate===i);e.setAttribute('aria-pressed',String(i===rate))});
+ $('undo').disabled=!historyLog.length;
+ $('clear').disabled=!pieces.length&&!task&&!expanded&&!quickFood&&!built;
+ for(let id of ['inhale','exhale']){
+  let next=(id==='exhale')===expanded;
+  $(id).disabled=!next||!!task;$(id).dataset.next=next
+ }
+ for(let k of Object.keys(foods))$(k).disabled=!!task;
+ $('react').hidden=!!task||!has('g','cell')||!has('o','cell');
+ const legend=$('cellKey');
+ legend.innerHTML=pieces.filter(p=>p.loc==='cell'&&['g','o','a'].includes(p.t)).map(p=>'<span style="--fill:'+kinds[p.t][1]+';--rim:'+kinds[p.t][2]+'">'+kinds[p.t][0]+'</span>').join('');
+ legend.hidden=!legend.childElementCount||labels===2||automatic;
+ $('make').hidden=!!task||built||!has('a','cell');
+ $('old').hidden=!!task||!built||pieces.some(p=>p.t==='n');
+ $('metabolism').hidden=['react','make','old'].every(k=>$(k).hidden);
+ $('convert').hidden=!!task||!has('n','liver');
+ $('pee').hidden=!!task||!has('w','bladder');
+ for(let el of [...$('chips').children])if(!pieces.some(p=>p.id===Number(el.dataset.id)))el.remove();
+ pieces.forEach(token);demoUI();layout();paint()
+}
+for(let k of Object.keys(foods))$(k).onclick=()=>{if(automatic){toggleDemo(foods[k][2]);return}let quick=quickFood;focusFood(false);eat(k,quick)};
+for(let id of ['inhale','exhale']){
+ let out=id==='exhale';
+ $(id).insertAdjacentHTML('afterbegin','<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="'+(out?'translate(34 0) scale(-1 1)':'')+'"><path d="M3 12H18M7 22H17M3 17H30M24 11L30 17L24 23"/></g></svg>');
+ $(id).onclick=()=>breathe(out)
+}
+for(let id of ['react','make','old','convert'])$(id).onclick=()=>metabolic(id);
+$('pee').onclick=pee;
+$('play').onclick=()=>{paused=!paused;previous=performance.now();render()};
+Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>e.onclick=()=>{rate=i;render()});
+$('undo').onclick=()=>{if(historyLog.length){focusFood(false);restore(historyLog.pop())}};
+$('clear').onclick=()=>{if(!window.confirm('清空目前演示，重新開始嗎？'))return;previous=performance.now();if(automatic){clearDemo();return}focusFood(false);reset()};
+$('names').onclick=()=>{labels=(labels+1)%3;render()};
+$('help').onclick=()=>$('modal').showModal();
+$('failure').oncancel=e=>e.preventDefault();
+$('again').onclick=()=>{focusFood(false);reset()};
+$('retry').onclick=()=>{
+ focusFood(false);
+ while(historyLog.length){
+  let s=historyLog.pop(),list=JSON.parse(s).pieces;
+  if(JSON.parse(s).built&&!list.some(p=>p.t==='n')){restore(s);return}
+ }
+ reset()
+};
+S.addEventListener('click',e=>{
+ let sys=e.target.closest('.systemTag');
+ if(sys){say(gloss[sys.textContent],3800);return}
+ let g=e.target.closest('[data-loc]');if(g)act(g.dataset.loc);else{chosen=null;render()}
+});
+document.addEventListener('keydown',e=>{
+ if($('modal').open||lost)return;
+ if(e.key==='Escape'){chosen=null;focusFood(false);render()}
+ if(e.key===' '||e.key==='Enter'){let loc=e.target.dataset.loc;if(loc){e.preventDefault();act(loc)}else if(e.target===document.body){e.preventDefault();$('play').click()}}
+});
+function xy(e){let r=$('scene').getBoundingClientRect();return [(e.clientX-r.left-ox)/sx,(e.clientY-r.top-oy)/scale]}
+let tapped=0,tappedAt=0;
+document.addEventListener('pointerdown',e=>{
+ let b=e.target.closest('.token');if(!b||task||drag||lost||e.button!==0)return;
+ let p=pieces.find(v=>v.id===+b.dataset.id);if(!p)return;
+ drag={id:e.pointerId,p,x:e.clientX,y:e.clientY,xy:xy(e),moved:false};try{b.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()
+});
+document.addEventListener('pointermove',e=>{
+ if((drag&&drag.id)!==e.pointerId)return;
+ drag.xy=xy(e);if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)>6)drag.moved=true;paint()
+});
+function selectToken(p){
+ if(p.loc==='kid'&&['h','u'].includes(p.t)&&has(p.t==='u'?'h':'u','blood')){chosen=null;act('kid');return}
+ if(tapped===p.id&&performance.now()-tappedAt<360&&p.t!=='n'){save();remove(p);chosen=null;tapped=null;render();return}
+ tapped=p.id;tappedAt=performance.now();
+ if(p.loc==='blood'){chosen=chosen===p.id?null:p.id;render()}
+
+ else if(p.loc==='lung')say(expanded?'按「吐氣」排出二氧化碳。':'先吸氣，再吐氣。')
+}
+function releasePointer(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ let {p,moved,xy}=drag;drag=null;
+ if(e.type==='pointercancel'){paint();return}
+ if(moved){
+  let loc=document.elementsFromPoint(e.clientX,e.clientY).map(v=>v.closest('[data-loc]')).map(g=>g&&g.dataset.loc).find(Boolean);
+  if(loc)put(p,loc,xy);else{chosen=null;render()}
+  return
+ }
+ selectToken(p)
+}
+$('chips').addEventListener('click',e=>{
+ if(e.detail||task||lost)return;
+ const p=pieces.find(p=>p.id===Number((e.target.closest('.token')||{dataset:{}}).dataset.id));if(p)selectToken(p)
+});
+for(let name of ['pointerup','pointercancel'])document.addEventListener(name,releasePointer);
+if(window.ResizeObserver)new ResizeObserver(measure).observe($('scene'));
+focusFood(false);
+document.addEventListener('visibilitychange',()=>{previous=performance.now()});let traces=[],traceAt=-1000;
+function clearTraces(){traces=[];traceAt=-1000;$('effects').textContent=''}
+function paintTraces(){
+ const now=clock;
+ if(now-traceAt>410*periods[rate]/7200&&traces.length<4){
+   const p=pieces.find(p=>p.t==='g'&&p.loc==='blood'&&p!==(drag&&drag.p)&&p.d>1.12&&p.d<2.88&&Math.abs(2-p.d)>.13);
+   if(p){
+    const [x,y,angle]=point(p.d);
+    const el=document.createElement('i');el.className='trace';el.setAttribute('aria-hidden','true');$('effects').append(el);
+    traces.push({el,x,y,dx:Math.sin(angle*Math.PI/180),dy:-Math.cos(angle*Math.PI/180),start:now,duration:1040*Math.sqrt(periods[rate]/7200)});
+    traceAt=now
+   }
+ }
+ traces=traces.filter(({el,x,y,dx,dy,start,duration})=>{
+  let t=(now-start)/duration;
+  if(t>=1){el.remove();return false}
+  let r=15+52*t;
+  el.style.opacity=.66*Math.sin(Math.PI*Math.pow(t,.64));
+  el.style.transform='translate3d('+(ox+(x+dx*r)*sx)+'px,'+(oy+(y+dy*r)*scale)+'px,0) translate(-50%,-50%) scale('+(1-.5*t)+')';
+  return true
+ })
+}
+
+
+let automatic=false,demoTime=0,demos=new Map(),modePause=false,breathAt=0;
+const canvas=$('particles'),ctx=canvas.getContext('2d'),buttons={}, demoKeys=['o','c','g','h','a','n','u'];
+const pigments={o:['#53f1d8','#056b65'],c:['#878f9e','#283549'],g:['#f547a8','#8d1254'],h:['#52b6ff','#1452aa'],a:['#fffaac','#916915'],n:['#4ce395','#276721'],u:['#c2de80','#617114'],w:['#ffc35a','#926009'],rice:['#ffb269','#a64809']};
+let markers={},boxes=[];
+function movingDot(k,p,r,alpha=1){
+ if(!markers[k]&&alpha>.72)markers[k]=p;
+ dab(k,p,r,alpha)
+}
+function markParticles(){
+ if(labels===2)return;
+ for(let [k,p] of Object.entries(markers)){
+   let [x,y]=p,sg=x<430?-1:1,sz=captionSize+(scale<.65?1:0);
+   let title=k==='n'?'氨・高毒性':k==='u'?'尿素・低毒性':kinds[k][0];
+   let w=sz*title.length+16,h=sz+10;
+   for(let [a,b] of [[sg,0],[sg,1],[sg,-1],[-sg,0],[0,-1],[0,1]]){
+    let cx=x+a*(w/2+12),cy=y+b*(h/2+13);
+    if(cx<w/2||cx>860-w/2||cy<h/2||cy>980-h/2||boxes.some(([X,Y,W,H])=>Math.abs(X-cx)<(w+W)/2+3&&Math.abs(Y-cy)<(h+H)/2+3))continue;
+    strokePts([p,[cx,cy]],pigments[k][1],1.8,.86);
+    dab(k,p,7);note(title,cx,cy,k,true);break
+   }
+ }
+}
+const activated=k=>demos.has(k),elapsed=k=>demoTime-demos.get(k);
+for(let k of demoKeys){
+ let b=document.createElement('button');buttons[k]=b;
+ b.style.setProperty('--chip',kinds[k][1]);b.style.setProperty('--rim',kinds[k][2]);
+ b.innerHTML='<i aria-hidden="true"></i>'+kinds[k][0];b.onclick=()=>toggleDemo(k);
+ $('autoList').append(b)
+}
+function setDemo(next){
+ if(next===automatic||lost||drag)return;
+ [modePause,paused]=[paused,modePause];automatic=next;chosen=null;
+ lastArrow=-100;previous=performance.now();focusFood(false);say('');
+ $('app').classList.toggle('demo',next);$('modal').classList.toggle('demoHelp',next);
+ $('hands').setAttribute('aria-pressed',!next);$('watch').setAttribute('aria-pressed',next);
+ canvas.hidden=!next;$('alarm').hidden=next;
+ if(next){$('danger').hidden=true;$('signal').hidden=true;$('signal').dataset.last=''}
+ measure();render()
+}
+$('hands').onclick=()=>setDemo(false);$('watch').onclick=()=>setDemo(true);
+$('autoBreath').onclick=()=>toggleDemo('o');
+function toggleDemo(k){
+ if(!automatic)return;
+ if(activated(k))demos.delete(k);else{
+  if(demos.size>=3){say('已選三種，先點一下要關閉的物質。');return}
+  if(k==='o'||k==='c'&&!activated('o'))breathAt=demoTime;
+  demos.set(k,demoTime);paused=false;previous=performance.now()
+ }
+ say('');render()
+}
+function demoOrgan(loc){
+ const k={lung:'o',air:'o',cell:'c',liver:'u',kid:'h',mouth:'g',gut:'g'}[loc];
+ if(k)toggleDemo(k);else if(loc==='heart')say('心臟推動血液循環。');
+ else say('開啟水和尿素，觀察尿液的去向。')
+}
+function clearDemo(){demos.clear();demoTime=0;lastArrow=-100;paused=false;say('');render()}
+function demoUI(){
+ $('autoList').dataset.count='已選 '+demos.size+'/3';
+ if(automatic){
+  $('clear').disabled=demos.size===0;
+  for(let k of demoKeys){buttons[k].setAttribute('aria-pressed',activated(k));buttons[k].classList.toggle('on',activated(k))}
+  $('foodPath').style.opacity=map||activated('g')||activated('a')||activated('h')?1:0
+ }
+ for(let [id,k] of Object.entries({rice:'g',egg:'a',drink:'h',autoBreath:'o'})){
+  let b=$(id);b.classList.toggle('on',automatic&&activated(k));
+  if(automatic){b.disabled=false;b.setAttribute('aria-pressed',activated(k))}
+  else b.removeAttribute('aria-pressed')
+ }
+}
+let routes={},unit=1,stops={},startPoints=[],captionSize=18;
+function initParticles(){
+ if(!ctx)return;
+ let dpr=Math.min(devicePixelRatio||1,1.6);
+ const cw=Math.ceil(860*sx*dpr),ch=Math.ceil(980*scale*dpr);if(canvas.width!==cw)canvas.width=cw;if(canvas.height!==ch)canvas.height=ch;
+ Object.assign(canvas.style,{left:ox+'px',top:oy+'px',width:860*sx+'px',height:980*scale+'px'});
+ ctx.setTransform(canvas.width/860,0,0,canvas.height/980,0,0);
+ captionSize=clamp(15/scale,18,27);unit=clamp(.86/scale,.96,1.38);
+ if(!routes.airway)for(let id of ['airway','digest','uRoute','exit']){
+  let p=$(id),len=p.getTotalLength();
+  routes[id]=Array.from({length:141},(_,i)=>{let a=p.getPointAtLength(len*i/140);return [a.x,a.y]})
+ }
+ startPoints=[0];let sum=lengths.reduce((s,v)=>s+v,0);
+ for(let l of lengths)startPoints.push(startPoints[startPoints.length-1]+l/sum*7200);
+ startPoints[4]=7200;
+ for(let name of ['lung','gut','kid','liver','cell'])stops[name]=eta(stationD(name))
+}
+function eta(d){let i=Math.floor(d);return startPoints[i]+(d-i)*(startPoints[i+1]-startPoints[i])}
+function route(id,p){return routes[id][Math.round(clamp(p)*140)]}
+function onLoop(time,offset=0){
+ let t=(time%7200+7200)%7200,i=t<startPoints[1]?0:t<startPoints[2]?1:t<startPoints[3]?2:3;
+ let [x,y,a]=point(i+(t-startPoints[i])/(startPoints[i+1]-startPoints[i]));
+ let rad=a*Math.PI/180;
+ return [x-Math.sin(rad)*offset,y+Math.cos(rad)*offset]
+}
+function dab(k,where,r=5,alpha=1){
+ if(alpha<=0)return;
+ let [x,y]=where,c=pigments[k];r*=unit;
+ ctx.globalAlpha=clamp(alpha);ctx.beginPath();ctx.ellipse(x,y,r,r*sx/scale,0,0,Math.PI*2);
+ ctx.fillStyle=c[0];ctx.fill();ctx.lineWidth=1.45*unit;ctx.strokeStyle=c[1];ctx.stroke();
+ if(r>4){ctx.beginPath();ctx.arc(x-r*.27,y-r*.3,r*.29,0,Math.PI*2);ctx.fillStyle='#ffffffb8';ctx.fill()}
+ ctx.globalAlpha=1
+}
+function note(text,x,y,k='o',force=false){
+ if(labels===2&&!force)return;
+ let r=captionSize;
+ ctx.font='bold '+r+'px "PingFang TC","Microsoft JhengHei",sans-serif';
+ let w=ctx.measureText(text).width+17,h=r+11;
+ x=clamp(x,w/2+2,858-w/2);boxes.push([x,y,w,h]);ctx.fillStyle=force?kinds[k][1]:'#fffffff5';ctx.strokeStyle=pigments[k][1];ctx.lineWidth=1.75;
+ ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,h*.38);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();
+ ctx.fillStyle=force?"#182034":pigments[k][1];ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+1)
+}
+function strokePts(pts,color,width,opacity){
+ ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);
+ ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=color;ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1
+}
+function interp(a,b,p){return blend(a,b,smooth(p))}
+function arteryToLung(p){
+ const [x,y]=point(1.105),target=map?[476,294]:[482,234];
+ if(map){
+   let right=[639,439],up=[623,337];
+   return blend(blend(blend([x,y],right,p),blend(right,up,p),p),blend(blend(right,up,p),blend(up,target,p),p),p)
+ }
+ let mid=[608,311];
+ return blend(blend([x,y],mid,p),blend(mid,target,p),p)
+}
+function capillary(t,where){
+ let p=onLoop(t);
+ for(let i=-1;i<=1;i++){
+  let a=onLoop(t-75),b=onLoop(t+75),reach=.39+i*.108;
+  let c=blend(a,where,reach),d=blend(b,where,reach);
+  let pts=Array.from({length:12},(_,j)=>{let f=j/11;return blend(blend(blend(a,c,f),blend(c,d,f),f),blend(blend(c,d,f),blend(d,b,f),f),f)});
+  strokePts(pts,'#d34752',2,.7)
+ }
+}
+function gases(){
+ let oxygen=activated('o'),carbon=activated('c'),air=oxygen||carbon,t=(demoTime-breathAt)%5700;
+ const [x,y]=spots.lung;
+ let size=air?smooth(t/600)-smooth((t-3060)/610):0;
+ let breath=S.querySelector('[data-loc="lung"] .art');
+ breath.style.transform='scale('+(.96+.205*size)+')';
+ if(map){
+  $('directionIn').setAttribute('opacity',air&&t>=640&&t<2030?1:0);
+  $('directionOut').setAttribute('opacity',air&&t>=3710&&t<5250?1:0)
+ }
+ if(oxygen){
+  let a=elapsed('o');
+  for(let i=0;i<(demos.size>1?8:12);i++){
+   let step=t-650-i*52,side=i%2?1:-1;
+   let spot=[x+side*(22+((i*13)%34)),y-9+((i*17)%37)];
+   if(step>=0&&step<1050){
+    let p=step/1050,v=p<.85?route('airway',p*(map?.90:1)/.85):interp(route('airway',map?.90:1),spot,(p-.85)/.15);
+    dab('o',[v[0]+Math.sin(i*7)*2,v[1]],4.8)
+   }else if(step>=1050){
+    let f=clamp((step-1450)/1370);
+    if(f<1)dab('o',interp(spot,onLoop((i%6-3)*39,(i%3-1)*6),f),4.6,1-smooth((f-.79)/.21))
+   }
+  }
+  for(let i=0;i<2;i++)dab('o',onLoop(-900+(i*421+a*.29)%900,-6),3.5,.64);
+  if(a>1550&&a<5180&&labels===0){
+   note('氧氣多',map?621:618,map?339:228);
+   note('氧氣少',map?251:189,map?371:309)
+  }
+  const exits=[1.25,stationD('cell'),1.76].map(eta);
+  for(let i=0;i<(demos.size>1?12:20);i++){
+   let u=(a-3250-i*(demos.size>1?600:360))%7200;if(u<0)continue;
+   let n=i%5,end=n===4?7200:exits[[0,1,1,2][n]],p=onLoop(Math.min(u,end),(i%3-1)*7);
+   if(u<=end)movingDot('o',p,n===4&&u>exits[1]?3.6:5.3,n===4&&u>exits[1]?.65:1);
+   else if(u<end+800){let f=(u-end)/800;dab('o',interp(p,exchangeSite(end),f),4.7,1-f*f)}
+  }
+ }
+ if(carbon){
+  let age=elapsed('c'),len=7200-stops.cell;
+  for(let i=0;i<(demos.size>1?7:11);i++){
+   let u=(age-i*(demos.size>1?1030:660))%7200;if(u<0)continue;
+   if(u<860)dab('c',interp(spots.cell,onLoop(stops.cell),u/860),5.5);
+   else if(u<860+len)movingDot('c',onLoop(stops.cell+u-860,((i%4)-1.5)*5),5.1);
+   else if(u<1780+len)dab('c',interp(onLoop(0),[x+(i%2?1:-1)*(22+i%5*7),y+14],(u-860-len)/920),4.9);
+  }
+  if(age>len+1240){
+   for(let i=0;i<5;i++){
+    let p=(t-3710-i*110)/1110;
+    let v=[x+(i%2?1:-1)*(22+i%5*7),y-8+i*3];
+    if(p<0)dab('c',v,4.1,clamp((age-len-1240)/680)*(t<2600?.54:.96));
+    else if(p<1.14)dab('c',p<.15?interp(v,route('airway',map?.85:1),p/.15):route('airway',(map?.85:1)*Math.max(0,1-p)/.85),5,1-smooth((p-.96)/.18))
+   }
+  }
+ }
+}
+function exchangeSite(t){
+ if(Math.abs(t-stops.cell)<30)return [spots.cell[0]-15,spots.cell[1]+7*sx/scale];
+ const [x,y]=onLoop(t);return [x+64,y+(t<stops.cell?-34:38)]
+}
+function gutFlow(k){
+ let age=elapsed(k),t=age%10000,entry=stops.gut,portal=stops.liver-entry;
+ const [x,y]=spots.gut;
+ if(t<2190){
+  let p=route('digest',smooth(t/2190));
+  const group=['g','a','h'].filter(z=>activated(z)&&elapsed(z)%10000<2190);if(group.length>1)p[1]+=(group.indexOf(k)-(group.length-1)/2)*(captionSize+11);
+  if(labels===2)dab(k,p,10);else note({g:'澱粉',a:'蛋白質',h:'水'}[k],...p,k==='g'?'rice':k)
+ }
+ if(t>2230&&t<3620&&labels===0&&['g','a','h'].filter(z=>activated(z)&&elapsed(z)%10000>1850&&elapsed(z)%10000<3620).slice(-1)[0]===k)note(kinds[k][0],map?184:430,map?749:628,k);
+ let n=demos.size>1?6:10;
+ for(let i=0;i<n;i++){
+  let u=(age-2000-i*206)%10000;if(u<0)continue;
+  let v=[x+Math.sin(i*7.3)*31,y+Math.cos(i*1.3)*25];
+  let off=(i%3-1)*6;
+  if(u<500)dab(k,interp(route('digest',1),v,u/500),5.5);
+  else if(u<1340){
+   let s=smooth((u-500)/840);
+   let p=gutExit(v,s);
+   dab(k,p,5.5)
+  }else if(u<1340+portal)dab(k,onLoop(entry+u-1340,off),5.3);
+  else if(u<1910+portal)dab(k,interp(onLoop(stops.liver,off),spots.liver,(u-1340-portal)/570),5);
+ }
+ if(k==='g'){
+   const [lx,ly]=spots.liver;
+   let stored=clamp((age-3740-portal)/1500);
+   for(let i=0;i<5*stored;i++){
+    let theta=i*2.4,r=6*Math.sqrt(i);
+    dab('g',[lx-8+Math.cos(theta)*r,ly+Math.sin(theta)*r],4.8)
+   }
+   if(stored>.36)note('肝糖',map?427:165,map?519:476,'g')
+ }
+}
+function nutrients(k){
+ const t=elapsed(k)-4120-(stops.liver-stops.gut);
+ if(t<0)return;
+ const heart=7200-stops.liver,lungStart=heart+eta(1.105);
+ const ends=[eta(1.25),stops.cell,eta(1.76)];
+ const n=demos.size>1?6:k==='g'?12:9;
+ if(k==='g'&&t>=lungStart){
+   strokePts(Array.from({length:23},(_,i)=>arteryToLung(i/22)),'#d85245',4,.73);
+   if(labels===0&&t-lungStart<4000)note('肺細胞',map?652:644,map?372:211,'g')
+ }
+ for(let i=0;i<n;i++){
+  let p=(t-i*7200/n)%7200;if(p<0)continue;
+  let off=(i%3-1)*6,idx=i%5;
+  let toLung=k==='g'&&idx===0;
+  let end=toLung?lungStart:heart+(k==='h'?stops.kid:k==='a'?stops.cell:ends[[0,0,1,1,2][idx]]);
+  let u=p-310;
+  if(u<0)dab(k,interp(spots.liver,onLoop(stops.liver,off),p/310),5);
+  else if(u<end)movingDot(k,onLoop(stops.liver+u,off),k==='h'?5.8:5.2);
+  else if(toLung){
+   let f=(u-end)/1220;if(f<=1)dab(k,arteryToLung(f),5.1,1-smooth((f-.73)/.27))
+  }else if(u<end+(k==='g'?1450:870)){
+   let f=Math.min(1,(u-end)/870);
+   let dest=k==='h'?[430+(i%2?48:-48),764]:exchangeSite(end-heart);
+   dab(k,interp(onLoop(stops.liver+end,off),dest,f),5,k==='g'?1-smooth((u-end-980)/470):1-.88*f*f)
+  }
+ }
+ if(k==='a'&&!activated('n')&&t>heart+stops.cell+630){
+  const [x,y]=spots.cell;
+  for(let i=0;i<7;i++)dab('a',[x-21+i*7,y-35+Math.sin(i*1.6)*6],4.7);
+  if(labels===0&&!activated('n'))note('合成蛋白質',x,y-160,'a')
+ }
+}
+function nitrogen(){
+ if(activated('n')){
+  let a=elapsed('n'),t=a%8150,dt=stops.liver-stops.cell;
+  if(t<2580){
+   let [x,y]=spots.cell;
+   if(t<2380)note('分解蛋白質',x,y-160,'a');
+   
+  }
+  for(let i=0;i<4;i++){
+   let p=(a-2600-i*396)%8150;if(p<0)continue;
+   let pos=p<720?interp(spots.cell,onLoop(stops.cell),p/720):p<720+dt?onLoop(stops.cell+p-720,i%2?5:-5):interp(onLoop(stops.liver),spots.liver,(p-720-dt)/440);
+   if(p<1160+dt){ctx.shadowColor='#5effad';ctx.shadowBlur=9;movingDot('n',pos,6);ctx.shadowBlur=0}
+  }
+  
+  if(t>3880+dt&&t<6250+dt)note('轉成尿素',map?268:211,map?428:439,'u')
+ }
+ if(activated('u')){
+  let age=elapsed('u'),dt=7200-stops.liver+stops.kid;
+  for(let i=0;i<(demos.size>1?6:10);i++){
+   let p=(age-i*(demos.size>1?1200:720))%7200;if(p<0)continue;
+   if(p<530)dab('u',interp(spots.liver,onLoop(stops.liver),p/530),5.8);
+   else if(p<=dt+530)movingDot('u',onLoop(stops.liver+p-530,i%2?7:-7),5.4);
+   else if(p<dt+1150)dab('u',interp(onLoop(stops.kid),[430+(i%2?48:-48),764],(p-dt-530)/620),5.6)
+  }
+ }
+ let h=activated('h')?elapsed('h')-5200-(stops.liver-stops.gut)-(7200-stops.liver+stops.kid):-1;
+ let u=activated('u')?elapsed('u')-1150-(7200-stops.liver+stops.kid):-1;
+ let t=Math.min(u,h)%6200,[x,y]=spots.kid;
+ for(let sign of [-1,1]){
+  let cx=x+sign*49;
+  if(t<1250){
+   let f=t>=0?smooth(t/1250):0;
+   if(h>=0)dab('h',[cx,y-(u>=0?12:0)*(1-f)],9,1-f);
+   if(u>=0)dab('u',[cx,y+(h>=0?12:0)*(1-f)],8,1-f)
+  }
+  if(t>=900&&t<3150){
+   let p=route('uRoute',smooth((t-1570)/1510)),k=smooth((t-1320)/250);
+   dab('w',[cx+sign*(p[0]-479)*k,p[1]],10-3*k,smooth((t-900)/380)*(1-smooth((t-2950)/200)))
+  }
+ }
+ if(t>=2940&&t<6240){
+  let [bx,by]=spots.bladder,f=smooth((t-4160)/1180);
+  dab('w',route('exit',f),14-5*f,smooth((t-2940)/230)*(1-smooth((t-5680)/520)));
+  note('尿液',535,by,'w')
+ }
+}
+function demoPaint(){
+ markers={};boxes=[];
+ if(scale<.75)boxes.push([80,232,230,239]);
+ if(labels!==2){
+  boxes.push([430,277,126,105],[430,459,64,55],[675,477,110,32],[181,644,66,35],[280,488,55,30],[151,410,137,47],[622,290,135,49],[430,768,140,44]);
+  if(map)boxes.push([430,566,127,47],[430,406,84,29],[552,445,62,32],[630,693,120,28],[256,516,54,30]);
+  else boxes.push([206,302,89,34],[430,442,65,32],[615,604,120,32]);
+ }
+ ctx.clearRect(0,0,860,980);
+ let o=activated('o'),g=activated('g');
+ const ageA=activated('a')?elapsed('a')-4750-(stops.liver-stops.gut)-(7200-stops.liver+stops.cell):-1;
+ const ageN=activated('n')?elapsed('n')%8150:-1;
+ if(ageN>=0)growth(ageN<1100,ageN<1100?0:ageN-1100,ageN>=1100&&ageN<5000);
+ else growth(false,ageA);
+ let react=o&&g?Math.min(elapsed('o')-6200,elapsed('g')-4120-(stops.liver-stops.gut)-(7200-stops.liver+stops.cell)-800):-1;
+ cellFX(react>0&&react%9300<3840?{kind:'react'}:null,react%9300);
+ S.querySelector('[data-loc="bladder"] .art').style.transform='';
+ S.querySelector('[data-loc="mouth"] .art').style.transform='';
+ if(o||g)for(let t of [eta(1.25),stops.cell,eta(1.76)])capillary(t,exchangeSite(t));
+ gases();
+ for(let k of ['g','a','h'])if(activated(k)){gutFlow(k);nutrients(k)}
+ nitrogen();markParticles()
+}
+window.addEventListener('resize',measure);
+for(const d of [$('modal'),$('failure')]){
+ if(typeof d.showModal!=='function'){
+  d.showModal=()=>{d.open=true;d.setAttribute('open','');$('app').style.pointerEvents='none'};
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();d.open=false;d.removeAttribute('open');$('app').style.pointerEvents=''}
+ }
+}
+const tipRotate=$('rotateTip');
+function hideRotation(){tipRotate.hidden=true}
+function refit(){
+ if(innerHeight>=innerWidth)hideRotation();
+ if(!window.CSS||!CSS.supports('height','100dvh'))$('app').style.height=innerHeight+'px';
+ requestAnimationFrame(measure)
+}
+window.addEventListener('resize',refit);
+window.addEventListener('orientationchange',()=>setTimeout(refit,320));
+window.addEventListener('pageshow',refit);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',refit);
+draw();if(ctx)setDemo(true);else{$('watch').disabled=true;say('目前使用手動演示。')}refit();requestAnimationFrame(frame);
+$('startup').hidden=true;
+if(innerWidth>innerHeight&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||innerWidth<=1366&&innerHeight>=600&&innerWidth/innerHeight<1.46)){
+ tipRotate.hidden=false;tipRotate.onclick=hideRotation;
+ document.addEventListener('pointerdown',hideRotation,{once:true,passive:true});
+ setTimeout(hideRotation,5200)
+}
+
+})();
+</script>
+<script src="./home-button.js"></script></body></html>
