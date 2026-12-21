@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="application-name" content="氮廢何來何去 v0.14"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-name" content="氮廢何來何去 v0.15"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>氮廢何來何去？｜剛剛數位小教室</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -59,7 +59,10 @@ dialog .row{justify-content:center}
 @media(prefers-reduced-motion:reduce){.orb:before,.orb:after{animation:none!important}}
 #foodPath{transition:opacity .18s}
 #effects{z-index:1;overflow:hidden}#chips{z-index:2}
-.trace{position:absolute;top:0;left:0;border-radius:50%;width:calc(var(--size)*.22);height:calc(var(--size)*.22);background:radial-gradient(circle at 32% 26%,#ffd4ea,#d52284 61%);border:1px solid #a0256e;will-change:transform,opacity}
+.trace{position:absolute;top:0;left:0;border-radius:50%;width:calc(var(--size)*.245);height:calc(var(--size)*.245);background:radial-gradient(circle at 32% 26%,#ffd4ea,#d52284 61%);border:1px solid #a0256e;will-change:transform,opacity}
+#app #body text.tract{font-size:22px;fill:#5d3823;font-weight:750;stroke:#fff0d7;stroke-width:4;paint-order:stroke;text-anchor:middle}
+#body.minimal .tract{display:none}
+#app #convert,#app #pee{padding-inline:.62em;font-size:clamp(14px,1.85vh,21px)}
 #signal.wait{background:#fdfdff;color:#5845a7;border:1.5px solid #d9d4f8;font-weight:700}
 #signal.mix{background:#f6fad7;color:#46561c;border:1.5px solid #dce987;font-weight:700}
 .orb .dot{z-index:0}.symbol{z-index:1}
@@ -410,8 +413,8 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
   <path d="M-20 15C-34 0-10-6-21-23 M0 11C-16-7 14-14 0-35 M20 15C6 0 30-6 19-23" stroke="#f54434" stroke-width="5.5"/>
  </g>
 </defs>
-<g id="energyFX" visibility="hidden"><circle id="glow" r="93" fill="url(#warm)"/><g id="rays" stroke="#ff7d28" stroke-width="6" stroke-linecap="round"></g>
-<path id="skinGlow" stroke="#ff5c38" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g id="energyFX" visibility="hidden"><circle id="glow" r="93" fill="url(#warm)"/>
+
 <g id="steam"><use href="#steamGlyph"/><use href="#steamGlyph"/><use href="#steamGlyph"/></g></g>
 <g id="chain" visibility="hidden" stroke-linecap="round"></g>
 </svg>
@@ -469,10 +472,10 @@ const map=1;let spots,tracks,lengths,cache,arrows,scale=1,ox=0,oy=0;
 const tube=(d,blue,w=27,attrs='')=>line(d,blue?'#327ab5':'#cf5061',w+4)+line(d,blue?'#66b9f2':'#fe8388',w,attrs)+line(d,blue?'#8ed2ff':'#ffa291',w*.45,'pointer-events="none"');
 const pipe=(d,id)=>line(d,map?'#987ab7':'#9974bf',14)+line(d,map?'#dabbea':'#d7b5ef',8,id?'id="'+id+'"':'');
 const systems={
- lung:pair(path('M-10-39C-20-91-79-4-79 35Q-78 50-61 47L-25 40Q-9 39-9 18Z','#9edce1','#5798ac',4)+line('M0-19Q-12-2-39 10M-29 5L-31 23','#659bc7',10)+line('M0-19Q-12-2-39 10M-29 5L-31 23','#effaff',4))+line('M0-51V-18','#699dc7',20)+line('M0-54V-19','#b8e3ff',13),
+ lung:pair(path('M-10-39C-20-91-79-4-79 35Q-78 50-61 47L-25 40Q-9 39-9 18Z','#9edce1','#5798ac',4)),
  heart:path('M-17-32L-18-44L-3-46L0-29L15-45L29-40L24-33Q46-21 44 13Q44 64 1 50C-58 33-55-8-38-20L-37-41Z','#ee7978','#a7394c',4)+line('M-29-8Q-33 6-24 14','#ffc7ae',7),
  gut:line('M-41-66H47Q66-66 66-48V-37Q66-16 47-16H-44Q-64-16-64 4V15Q-64 34-44 34H43Q61 34 61 55V68H-44','#d79a58',26)+line('M-41-66H47Q66-66 66-48V-37Q66-16 47-16H-44Q-64-16-64 4V15Q-64 34-44 34H43Q61 34 61 55V68H-44','#ffda95',18),
- liver:path('M-73 25Q-70-43-10-43Q44-43 69-25C86-4 34 16 4 13Q-15 14-47 38Q-73 55-73 25Z','#b45952','#7e3d40',5)+path('M14-41Q24-8 6 13C31 14 85-3 69-25Q49-38 14-41','#df7968','#803d4b',4)+line('M-55-6Q-45-28-18-30','#ffc6a8',8),
+ liver:'<g transform="scale(.88 1.24)">'+path('M-73 25Q-70-43-10-43Q44-43 69-25C86-4 34 16 4 13Q-15 14-47 38Q-73 55-73 25Z','#b45952','#7e3d40',5)+path('M14-41Q24-8 6 13C31 14 85-3 69-25Q49-38 14-41','#df7968','#803d4b',4)+line('M-55-6Q-45-28-18-30','#ffc6a8',8)+'</g>',
  kid:pair(path('M-32-41C-70-58-87-13-73 22C-60 55-25 54-19 31C-16 19-33 10-30 0C-29-8-2-24-32-41Z','#b9a5de','#826bb0',4)+line('M-61-12Q-57-31-44-32','#f2dafa',7)),
  bladder:path('M-44-7C-43-33-2-31 0-31C14-31 44-31 44-6C44 20 18 32 0 37Q-44 26-44-7Z','#d0bfee','#976db3',4)+line('M-29-11Q-23-20-10-20','#fff1ff',6),
  cell:'<defs><clipPath id="lens"><circle r="101"/></clipPath></defs>'+
@@ -499,19 +502,23 @@ let xk=spots.kid[0],xb=spots.bladder[0];
 const ureter=k=>map?'M'+(430+k*31)+' 765Q'+(430+k*16)+' 790 '+(430+k*12)+' 858':'M'+(xk+24*k)+' 696 C'+(xk+24*k)+' 737 '+(xb+16*k)+' 758 '+(xb+16*k)+' 812';
 let renal=ureter(1),exit='M'+xb+' '+spots.bladder[1]+'V943';
 let branches=map?line('M232 630H302','#f1ad29',10)+line('M232 663H302','#f1ad29',10):tube('M430 566Q421 630 322 661',true,15,'id="absorb"');
-let labels={air:[0,-34],lung:[0,10],heart:[0,12],gut:[0,8],liver:[-8,4],cell:[0,-113],kid:[0,7],bladder:[0,10],out:[83,10]};
+let labels={air:[0,-34],lung:[0,16],heart:[0,12],gut:[0,8],liver:[-8,4],cell:[0,-113],kid:[0,7],bladder:[0,10],out:[83,10]};
+const colon='M141 707Q145 725 156 735V801Q156 827 182 827H214Q237 827 237 850V899';
 S.innerHTML=`<g stroke-linejoin="round">${torso[map]}</g>
 <g id="foodPath" opacity="${map?1:0}">${line(digestive,map?'#d79a58':'#cd8269',map?18:15)}${line(digestive,map?'#ffda95':'#ffcf9d',map?12:10,'id="digest"')}</g>
-${map?line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#619fae',23)+line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#b8e6ea',17)+line(air,'transparent',2,'id="airway"')+'<g id="directionIn">'+arrow(198,112,5,66,'#71cbf9',5)+'</g><g id="directionOut" opacity="0">'+arrow(264,118,185,66,'#9bbefa',5)+'</g>'+arrow(264,182,-14,48,'#ffc94c',5):line(air,'#9bd6ed',11,'opacity=".56"')+line(air,'#459fca',5,'id="airway" stroke-dasharray="5 14"')}
+<g pointer-events="none">${line(colon,'#b67744',36)+line(colon,'#f1ad68',30)+line(colon,'#ffcc89',26,'stroke-dasharray="5 19"')+line('M237 898V906','#a5623e',29)+line(colon+'V951','transparent',1,'id="colonPath"')+line('M181 644H221Q237 644 237 661V707H141','transparent',1,'id="gutRest"')}</g>
+${map?line(air,'transparent',2,'id="airway"')+'<g id="directionIn">'+arrow(198,112,5,66,'#71cbf9',5)+'</g><g id="directionOut" opacity="0">'+arrow(264,118,185,66,'#9bbefa',5)+'</g>'+arrow(264,182,-14,48,'#ffc94c',5):line(air,'#9bd6ed',11,'opacity=".56"')+line(air,'#459fca',5,'id="airway" stroke-dasharray="5 14"')}
 ${branches}${rings(tracksD)}
 ${line(renal,'transparent',1,'id="uRoute"')}${[1,-1].map(k=>pipe(ureter(k))).join('')}${pipe(exit,'exit')}
 ${Object.entries(spots).map(([id,[x,y,z]])=>{let [tx,ty]=labels[id],w=names[id].length*31+24;return `<g class="station" data-loc="${id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${names[id]}"><ellipse class="halo" rx="${84*z}" ry="${65*z}"/><g transform="scale(${z})" stroke-linejoin="round"><g class="art">${map&&systems[id]?systems[id]:art[id]}</g></g><g class="label" transform="translate(${tx} ${ty})"><rect fill="transparent" x="${-w/2}" y="-30" width="${w}" height="42"/><text>${names[id]}</text></g></g>`}).join('')}
 <g class="station" role="button" tabindex="0" data-loc="mouth" transform="translate(${offset} ${map?57:0})" aria-label="嘴巴"><ellipse class="halo" cx="361" cy="111" rx="34" ry="27"/><g class="art">${map?el(355,106,54,32,'transparent'):path('M354 104Q369 108 378 101Q373 121 359 117Z','#a34654','#673a48',3)+line('M360 114L366 113','#ff9096',3)}</g></g>
+<g pointer-events="none">${[0,1].map(i=>line('M279 119Q298 112 320 112H416Q430 112 430 127V268',i?'#b8e6ea':'#619fae',i?17:23)+line('M430 266Q416 286 385 298M398 293L395 312M430 266Q444 286 475 298M462 293L465 312',i?'#b8e6ea':'#619fae',i?9:15)).join('')}</g>
 ${map?'<g pointer-events="none">'+arrow(384,370,-90,37,'#516d89')+arrow(409,331,90,40,'#239eaa')+arrow(450,331,90,40,'#239eaa')+arrow(477,370,-90,37,'#516d89')+arrow(238,630,0,49,'#ef9c0d')+arrow(238,663,0,62,'#ef9c0d')+arrow(384,714,90,27,'#a16cbd')+arrow(476,714,90,27,'#a16cbd')+'</g>':''}
-<g class="label" pointer-events="none">
+<g class="label" pointer-events="none"><text class="tract" x="155" y="771">大腸</text><text class="tract" x="285" y="900">肛門</text>
 <text class="minor" x="430" y="412">肺循環</text><text class="minor" x="430" y="623">體循環</text>
 <text class="fine" x="430" y="808">輸尿管</text><text class="fine" x="430" y="902">尿道</text></g>
-<path class="renalLead label" d="M297 780H332L359 766" fill="none" stroke="#a48bc5" stroke-width="3" pointer-events="none"/><path class="label" d="M554 290H526L504 304" stroke="#59adbc" stroke-width="3" fill="none" pointer-events="none"/><g class="label systemNames">${tag('消化系統',151,410,'#ffebc8','#dfa45a')+tag('呼吸系統',622,290,'#d0f3f7','#59adbc')+tag('循環系統',430,568,'#ffdcd9','#de777b')+tag('組織細胞',675,460,'#fbe3ec','#ae6683')+tag('泌尿系統',229,780,'#eae2ff','#a48bc5')}</g>`;
+<path class="renalLead label" d="M333 768L359 766" fill="none" stroke="#a48bc5" stroke-width="3" pointer-events="none"/><path class="label" d="M554 290H526L504 304" stroke="#59adbc" stroke-width="3" fill="none" pointer-events="none"/><g class="label systemNames">${tag('消化系統',151,410,'#ffebc8','#dfa45a')+tag('呼吸系統',622,290,'#d0f3f7','#59adbc')+tag('循環系統',430,568,'#ffdcd9','#de777b')+tag('組織細胞',675,460,'#fbe3ec','#ae6683')+tag('泌尿系統',265,768,'#eae2ff','#a48bc5')}</g>
+<g pointer-events="none" id="remnant" opacity="0"><circle r="12" fill="#d99856" stroke="#955627" stroke-width="2.5"/><g id="stool" opacity="0"><circle r="26" fill="#b57a46" stroke="#804421" stroke-width="3"/><text text-anchor="middle" y="7" style="fill:#fffaf0;stroke:none;font-size:20px;font-weight:800">糞便</text></g></g>`;
 tracks=tracksD.map((_,i)=>$('lane'+i));lengths=tracks.map(p=>p.getTotalLength());
 cache=tracks.map((p,i)=>{
  const pts=Array.from({length:101},(_,j)=>p.getPointAtLength(lengths[i]*j/100));
@@ -548,10 +555,22 @@ const active=()=>pieces.find(p=>p.id===chosen),has=(t,l)=>pieces.find(p=>p.t===t
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),blend=(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s];
 function create(t,loc,d=0){let p={id:++seq,t,loc,d,laps:0};pieces.push(p);return p}
 function remove(p){pieces=pieces.filter(e=>e!==p)}
+let residueAt=null;
+function paintResidue(){
+ const g=$('remnant');
+ if(residueAt===null){if(g.getAttribute('opacity')!=='0')g.setAttribute('opacity',0);return}
+ const t=clock-residueAt;
+ if(t>=3460){residueAt=null;g.setAttribute('opacity',0);if(!pieces.length&&!task&&!built&&!expanded&&!quickFood)$('clear').disabled=true;return}
+ const [x,y]=t<800?along('gutRest',t/800):along('colonPath',smooth((t-800)/2020));
+ const f=smooth((t-1350)/650);
+ g.setAttribute('transform','translate('+x+' '+y+') scale(1 '+sx/scale+')');
+ g.setAttribute('opacity',smooth(t/165)*(1-smooth((t-2950)/510)));
+ $('stool').setAttribute('opacity',f)
+}
 function snap(){return JSON.stringify({expanded,pieces:pieces.filter(p=>p.exited==null),built})}
 function save(){historyLog.push(snap());if(historyLog.length>90)historyLog.shift()}
-function restore(v){let s=JSON.parse(v);built=s.built;expanded=s.expanded;pieces=s.pieces;task=drag=chosen=null;lost=false;paused=false;say('');clearTraces();render()}
-function reset(){built=false;pieces=[];task=drag=chosen=null;lost=paused=expanded=false;historyLog=[];say('');clearTraces();render()}
+function restore(v){residueAt=null;let s=JSON.parse(v);built=s.built;expanded=s.expanded;pieces=s.pieces;task=drag=chosen=null;lost=false;paused=false;say('');clearTraces();render()}
+function reset(){residueAt=null;built=false;pieces=[];task=drag=chosen=null;lost=paused=expanded=false;historyLog=[];say('');clearTraces();render()}
 function say(text,ms=2350){clearTimeout(cueTimer);$('cue').hidden=!text;$('cue').textContent=text;cueTimer=setTimeout(()=>$('cue').hidden=true,ms)}
 function pulse(loc){let e=S.querySelector('[data-loc="'+loc+'"]');if(!e||loc==='lung')return;e.classList.remove('tap');e.getBoundingClientRect();e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),410)}
 function begin(kind,extra={}){save();chosen=null;paused=false;say('');task={kind,at:clock,...extra}}
@@ -672,6 +691,7 @@ function update(dt){
  case 'eat':{
  let mid=q.quick?0:2520;
  if(!q.changed&&t>mid){p.t=foods[q.food][2];p.loc='gut';q.changed=true;pulse('gut');render()}
+ if(!q.quick&&q.food!=='drink'&&!q.split&&t>mid+530){q.split=true;residueAt=clock}
  if(t>mid+1040){startBlood(p,'gut');finish()}break}
  case 'inhale':case 'exhale':{
  // Wait for a painted expansion/contraction frame before starting airflow.
@@ -720,7 +740,7 @@ function frame(now){
  });
  if(map&&((a[1]<379&&Math.abs(a[0]-430)<65)||(a[1]>684&&Math.abs(a[0]-430)<61)||(a[0]>512&&a[1]>535&&a[1]<647)))cover=true;
  e.style.visibility=cover?'hidden':'visible';e.setAttribute('transform','translate('+a[0]+' '+a[1]+') rotate('+a[2]+')')}}
- if(pieces.length||task)paint();paintTraces()}
+ if(pieces.length||task||residueAt!==null)paint();paintTraces()}
  requestAnimationFrame(frame)
 }
 
@@ -768,7 +788,7 @@ function layout(){
  }
 
  for(let [id,x,y] of [
- ['convert',map?116:110,map?720:680],['pee',map?638:640,886],
+ ['convert',214-($('convert').offsetWidth/2+6)/sx,489],['pee',482+($('pee').offsetWidth/2+6)/sx,858],
  ['danger',phone?722:wide?907:734,phone?85:map?380:351]]){
  let e=$(id);if(!e.hidden)place(e,x,y)}
  const key=$('cellKey');
@@ -779,7 +799,7 @@ function layout(){
  group.classList.toggle('compact',compact);
  if(compact)place(group,Math.max(675,495+(group.offsetWidth/2+6)/sx),707+(group.offsetHeight/2+8)/scale);
  else place(group,787+(group.offsetWidth/2+15)/sx,600);
- if(!$('pee').hidden&&compact)place($('pee'),260,880);
+
  if(!$('signal').hidden)place($('signal'),+$('signal').dataset.x,+$('signal').dataset.y)
 }
 const airNodes=[];
@@ -855,7 +875,7 @@ function svgNode(parent,tag,attrs){
 }
 for(let i=0;i<10;i++)svgNode($('steam'),'use',{href:'#steamGlyph'});
 const steamIcons=[...$('steam').children];
-const rays=Array.from({length:9},(_,i)=>svgNode($('rays'),'path',{d:'M0 -73V-85',transform:'rotate('+(i*40+20)+')'}));
+
 const strand=svgNode($('chain'),'polyline',{fill:'none',stroke:'#934e24','stroke-width':6,'stroke-linejoin':'round'});
 const beads=Array.from({length:7},(_,i)=>svgNode($('chain'),'circle',{r:7,stroke:'#9d5425','stroke-width':2,fill:['#ffe27a','#fff9de','#ffe051'][i%3]}));
 const fold=[[-31,-10],[-17,-16],[-3,-9],[11,-15],[23,-6],[18,8],[3,9]];
@@ -882,11 +902,11 @@ function cellFX(q,t){
   let strength=boost*d;
   cell.style.transform='translate('+(strength*10*Math.sin(u*.051))+'px,'+(strength*8*Math.sin(u*.043))+'px) scale('+(1+strength*(.108+.054*Math.sin(u*.018)))+')';
   pose($('glow'),x,y,.98+.16*strength,.72*boost);
-  pose($('rays'),x,y,.94+.16*strength,boost);
-  let contact=smooth((u-960)/480)*(1-smooth((u-2660)/630));
-  $('skinGlow').setAttribute('d','M94 846V391Q94 266 366 242M465 242Q766 262 766 392V846');
-  $('skinGlow').setAttribute('opacity',contact*.45);
-  const endpoints=[[797,572],[789,455],[791,681],[755,324],[591,241],[599,928],[211,927],[68,740],[68,538],[79,365],[248,250],[526,72],[388,14]];
+
+
+
+
+  const endpoints=[[797,572],[789,455],[791,681],[755,324],[591,241],[599,928],[211,927],[102,740],[96,538],[79,365],[248,250],[526,72],[388,14]];
   steamIcons.forEach((e,i)=>{
    let [ex,ey]=endpoints[i],near=i<3,phase=u-(near?260+i*135:960+(i*149)%570);
    let f=smooth(phase/(near?850:650)),fade=smooth((phase-(near?1970:1090))/670);
@@ -949,6 +969,7 @@ function renalPaint(q,t){
  }
 }
 function paint(){
+ paintResidue();
 
  let q=task,t=q?Math.max(0,clock-q.at):0,breath=1,chew=1,full=!!has('w','bladder'),status=null;
  S.classList.toggle('hasMaterial',pieces.some(p=>p.loc==='cell'));renalPaint(q,t);breath=ventilation(q,t);alarm();cellFX(q,t);
@@ -1041,7 +1062,7 @@ function render(){
 
  Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',(paused?0:rate+1)===i);e.setAttribute('aria-pressed',String((paused?0:rate+1)===i))});
  $('undo').disabled=!historyLog.length;
- $('clear').disabled=!pieces.length&&!task&&!expanded&&!quickFood&&!built;
+ $('clear').disabled=!pieces.length&&!task&&!expanded&&!quickFood&&!built&&residueAt===null;
  for(let id of ['inhale','exhale']){
   let next=(id==='exhale')===expanded;
   $(id).disabled=!next||!!task;$(id).dataset.next=next
@@ -1135,23 +1156,23 @@ function diffuses(p){return p.t==='g'||p.t==='o'||p.t==='a'}
 function clearTraces(){traces=[];traceAt=-1000;$('effects').textContent=''}
 function paintTraces(){
  const now=clock;
- if(now-traceAt>520*periods[rate]/7200){
+ if(now-traceAt>Math.max(100,155*periods[rate]/7200)){
    traceAt=now;
    for(const p of pieces){
-    if(!diffuses(p)||p.loc!=='blood'||p===(drag&&drag.p)||p.d<1.08||p.d>2.92||Math.abs(2-p.d)<.13||p.laps>4.85||traces.length>=14)continue;
+    if(!diffuses(p)||p.loc!=='blood'||p===(drag&&drag.p)||p.d<1.08||p.d>2.92||Math.abs(2-p.d)<.13||p.laps>4.85||traces.length>=36)continue;
 
     const [x,y,angle]=point(p.d);
     const el=document.createElement('i');el.className='trace';el.setAttribute('aria-hidden','true');$('effects').append(el);
     el.style.background=kinds[p.t][1];el.style.borderColor=kinds[p.t][2];el.style.opacity=0;
-    traces.push({el,amount:1-p.laps/5,x,y,dx:Math.sin(angle*Math.PI/180),dy:-Math.cos(angle*Math.PI/180),start:now,duration:1040*Math.sqrt(periods[rate]/7200)});
+    traces.push({el,amount:1-p.laps/5,x,y,dx:Math.sin(angle*Math.PI/180),dy:-Math.cos(angle*Math.PI/180),start:now,duration:860*Math.sqrt(periods[rate]/7200)});
 
    }
  }
  traces=traces.filter(({el,amount,x,y,dx,dy,start,duration})=>{
   let t=(now-start)/duration;
   if(t>=1){el.remove();return false}
-  let r=15+52*t;
-  el.style.opacity=.55*amount*Math.sin(Math.PI*Math.pow(t,.64));
+  let r=16+49*t;
+  el.style.opacity=.77*amount*Math.sin(Math.PI*Math.pow(t,.64));
   el.style.transform='translate3d('+(ox+(x+dx*r)*sx)+'px,'+(oy+(y+dy*r)*scale)+'px,0) translate(-50%,-50%) scale('+(Math.sqrt(amount)*(1-.5*t))+')';
   return true
  })
