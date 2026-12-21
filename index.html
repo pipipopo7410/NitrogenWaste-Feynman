@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="application-name" content="氮廢何來何去 v0.13"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-name" content="氮廢何來何去 v0.14"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>氮廢何來何去？｜剛剛數位小教室</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -247,7 +247,7 @@ dialog p{font-size:16px}dialog h2{font-size:22px}
 #body:not(.minimal) .systemNames{opacity:.94}
 #body .systemTag text{font-weight:800}
 #body .station[data-loc=kid] text{font-size:20px}
-#body.working [data-loc=kid] .label,#body.working .fine,#body.working .systemTag:last-child{display:none}
+#body.working [data-loc=kid] .label,#body.working .fine{display:none}
 #renalFX{position:absolute;pointer-events:none;overflow:visible;z-index:2}
 #renalFX text{fill:#172e44;text-anchor:middle;font-weight:800;font-family:inherit}
 #mode button[aria-pressed=true],#speed button.on{background:#246668;border-color:#205e60;box-shadow:0 2px #134447}
@@ -268,17 +268,16 @@ dialog p{font-size:16px}dialog h2{font-size:22px}
 .hazard{position:absolute;left:50%;bottom:74%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(10px,calc(var(--size)*.239),17px);line-height:1.3;border:1px solid #fff;border-radius:6px;padding:1px 4px;gap:2px;background:#384832;color:#f8ffda;font-weight:800}
 .token[data-kind=n] .hazard{background:#221e2a;color:#fff;border-color:#9bffb1}
 .orb .hazard svg{width:1.28em;height:1.28em}
-.token[data-kind=w] .orb{background:#ffda84;border-color:#b77a25;color:#573710;border-radius:48% 48% 50% 50%}
+.token[data-kind=w] .orb{background:#ffda84;border-color:#b77a25;color:#573710;border-radius:50%}
 #scene.tight #body .station text{font-size:25px}
 #scene.tight #body .fine{font-size:22px}
 #alarm.active{transition:none}
 
-#body.working .renalLead{display:none}
 #app.systems #body [data-loc=air] text,#app.systems #body [data-loc=out] text{fill:#edf6ff}
 #app.systems #body .station text,#app.systems #body .fine{font-weight:650}
 #app.systems #body .fine{stroke-width:5px}
 #app #scene.tight #metabolism.compact button{font-size:clamp(11px,3vw,15px)}
-#body.working .systemNames .systemTag:last-child{display:none}
+
 #body.hasMaterial [data-loc=cell] .label{opacity:1}
 #app header{background:#f7fafb;border:0;gap:14px;padding:0 2vw;height:clamp(56px,6.6vh,76px);color:#19354a;box-shadow:0 2px 14px #08162426}
 #app header button{font-size:clamp(14px,1.12vw,19px);min-height:2.64em;border:1px solid #d6e2e6;border-radius:14px;background:white;color:#345264;box-shadow:0 2px 4px #1634490b;padding:0 .81em;gap:.43em;font-weight:700}
@@ -286,7 +285,7 @@ dialog p{font-size:16px}dialog h2{font-size:22px}
 #app header .strip{gap:clamp(16px,2vw,36px)}
 #app header #mode button[aria-pressed=true],#app header #speed button.on{background:#116865;border-color:#116865;box-shadow:0 3px 8px #11686524;color:white}
 #app header #speed button{padding:0;min-width:2.63em;border-radius:50%}
-#app header #play{background:#e0f2ee;color:#146159;border-color:#cce7df}
+
 #app header .tools button{border:0;background:transparent;box-shadow:none;padding:0 .27em}
 #app header .tools button:hover{background:#e6eff2}
 #app header .tools button svg{width:1.5em;height:1.5em}
@@ -379,18 +378,24 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
  #app #scene.stack #intake button,#app #scene.stack #vent button,#app #metabolism button{font-size:17px;min-height:44px}
  #app header button{font-size:17px}
 }
+#app header{display:flex;align-items:center;justify-content:center;gap:clamp(7px,2.4vw,24px);flex-wrap:nowrap;padding:6px 2px;min-height:0;height:auto;flex:0 0 auto;background:#f5f9fa}
+#app header #speed{display:flex;gap:clamp(4px,1.1vw,12px);padding:0;background:none;border:0;box-shadow:none}
+#app header button{display:inline-flex;align-items:center;justify-content:center;gap:.3em;font-weight:750;font-size:clamp(14px,2.6vw,20px);border-radius:15px;background:white;border:1px solid #d2dfe5;height:clamp(40px,6vh,54px);min-height:0;min-width:0;color:#29445a;padding:0 .62em;box-shadow:0 2px 4px #1434500c;white-space:nowrap}
+#app header #speed button{min-width:0;width:clamp(37px,10.5vw,54px);height:clamp(37px,10.5vw,54px);padding:0;border-radius:50%}
+#app header #speed button.on{background:#126866;color:white}
+#app header #clear{color:#a74842}
+#app header #names svg,#app header #clear svg{display:block;width:1.1em;height:1.1em}
+#app header #names[data-level="2"] svg{opacity:.35}
+#body [data-loc="cell"] .label{display:none}
+@media(max-width:369px){#app header #names svg,#app header #clear svg{display:none}}
+@media(max-height:530px){#app header{padding:3px}#app header #speed button{width:36px;height:36px}}
 </style></head>
 <body>
 <div id="startup" role="status">正在開啟教材… 若停在這裡，請改用 Safari 開啟教材網址。</div>
 <button hidden id="rotateTip" aria-label="建議直式講解，點一下繼續橫式"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="18" y="6" width="24" height="36" rx="4" fill="#d9f6ed"/><path d="M28 37h4M14 34Q2 28 8 15L13 10M5 10h8v8"/></svg><span>建議轉成直式，方便指著講解<small>橫式也可以直接操作</small></span><b>×</b></button>
 <div id="app">
-<header><div class="brand"><svg viewBox="0 0 48 48"><path d="M21 25C3-6-5 35 14 34Q22 34 27 17C36-3 54 31 35 34Q27 36 21 25" fill="none" stroke="#286b72" stroke-width="6"/><circle cx="13" cy="34" r="7" fill="#ff878b" stroke="#fff" stroke-width="2"/><circle cx="32" cy="13" r="6" fill="#53cfb5" stroke="#fff" stroke-width="2"/></svg>氮廢何來何去？</div>
-<div id="mode" class="seg" role="group" aria-label="演示方式"><button id="watch" data-icon="play" aria-pressed="true">自動演示</button><button id="hands" data-icon="hand" aria-pressed="false">手動演示</button></div>
-<div class="strip">
-<button id="play"></button><i class="sep"></i>
-<div class="seg" id="speed" role="group" aria-label="血流速度"><span>血流</span><button>慢</button><button>中</button><button>快</button></div>
-<i class="sep"></i><button id="names" data-icon="eye"><span>全部標示</span></button></div>
-<div class="tools"><button id="undo" data-icon="undo" aria-label="復原"><span>復原</span></button><button id="clear" data-icon="reset" aria-label="重來"><span>重來</span></button><button id="help" data-icon="help" aria-label="操作說明"><span>操作說明</span></button></div></header>
+<header><div id="speed" role="group" aria-label="血流速度"><button id="play" aria-label="停">停</button><button>慢</button><button>中</button><button>快</button></div><button id="names" data-icon="eye"><span>標示</span></button><button id="clear" data-icon="reset">清空</button></header><button hidden id="undo"></button>
+
 <main>
 <section id="scene" aria-label="人體演示板">
 <svg id="body" viewBox="0 0 860 980" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -411,7 +416,7 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
 <g id="chain" visibility="hidden" stroke-linecap="round"></g>
 </svg>
 <div class="actions float" id="intake"><button id="rice">吃飯</button><button id="egg">吃蛋</button><button id="drink">喝水</button></div>
-<canvas id="particles" aria-hidden="true" hidden></canvas><div id="autoList" class="float" role="group" aria-label="物質開關"></div><div class="actions float" id="vent"><button id="autoBreath">呼吸</button><button id="inhale">吸氣</button><button id="exhale">吐氣</button></div>
+<div class="actions float" id="vent"><button id="inhale">吸氣</button><button id="exhale">吐氣</button></div>
 <div id="cellKey" class="float" hidden></div><div class="float" id="metabolism">
 <button class="key" id="react" hidden>呼吸作用</button>
 <button class="key" id="make" hidden>合成蛋白質</button>
@@ -424,18 +429,14 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
 <div id="alarm"></div>
 <dialog id="failure"><h2>氨中毒，生命停止</h2><p>氨已隨血液繞了三圈。想一想，哪個器官能將氨轉成毒性較低的尿素？</p><form method="dialog" class="row"><button id="retry" class="primary">重試這一段</button><button id="again" class="secondary">從頭開始</button></form></dialog>
 <dialog id="modal"><h2>輪流操作，講給同學聽</h2>
-<div id="demoHelp"><p>每次最多比較三種物質。點「呼吸」、「吃飯」或物質名稱，就能開始觀察。每種只標一顆代表粒子。再次點選可關閉，按「重來」可全部清空。</p>
-<p>觀察肺裡與流入肺部的血液，哪裡的氧氣較多？再看看氧氣如何擴散到微血管，經肺靜脈回到心臟。</p>
-<p>小腸吸收的葡萄糖先送到肝臟。一部分轉成肝糖儲存，其餘隨血液供應組織，包括肺的細胞。</p>
-<p>一起開啟氧氣和葡萄糖，可以看細胞釋出能量、體表散熱。一起開啟水和尿素，可以看尿液形成與排出。</p>
-<small>顆粒疏密表示相對含量，擴散的方向由分壓差等因素決定。細線表示微血管，肺組織由體循環分支供應養分。各開關只顯示選定的路徑，沒有顯示的物質仍可能參與反應。</small></div>
+
 <div id="tutorial"><p>點「吃飯」、「吃蛋」或「喝水」。想跳過消化，先點小腸就能直接選養分。吸氣、吐氣要輪流按。</p>
 <p>點器官，物質會沿血流送達。也可以暫停後拖曳。二氧化碳要從肺循環送到肺，其他物質從體循環送到對應部位。</p>
 <p>吃蛋後，將胺基酸送到組織細胞，按「合成蛋白質」，再按「分解蛋白質」。</p>
 <p>細胞振動代表呼吸作用釋出能量，紅色波紋代表部分能量以熱的形式從體表散失。</p>
 <p>點系統名稱看功能。雙腎同步顯示同一種物質，代表兩側都參與尿液形成。用上方的標示按鈕切換文字多寡。</p>
-<p><b>氨的挑戰</b>　氨進入血液後，請在繞完三圈前送到肝臟。按暫停可停下來講解。三圈是演示規則，人體沒有固定的中毒圈數。</p>
-<small>冒出的細胞示意蛋白質參與組織生長與修補。分解時省略蛋白質先分解為胺基酸、再脫胺產生氨的步驟，細胞縮回不代表細胞死亡。本圖簡化了血管分支、消化道和氮的運送。吸氣時胸腔擴大，肺隨之擴張，肺內氣壓下降，空氣流入。尿素的毒性比氨低。尿素在血液中就已溶於水，腎臟持續形成尿液。棋子到齊才播放動畫，尿液顏色是示意色。</small></div>
+<p><b>氨的挑戰</b>　氨進入血液後，請在繞完三圈前送到肝臟。按「停」可停下來講解。三圈是演示規則，人體沒有固定的中毒圈數。</p>
+<small>五圈是示意時間，物質擴散進組織，並非憑空消失。冒出的細胞示意蛋白質參與組織生長與修補。分解時省略蛋白質先分解為胺基酸、再脫胺產生氨的步驟，細胞縮回不代表細胞死亡。本圖簡化了血管分支、消化道和氮的運送。吸氣時胸腔擴大，肺隨之擴張，肺內氣壓下降，空氣流入。尿素的毒性比氨低。尿素在血液中就已溶於水，腎臟持續形成尿液。棋子到齊才播放動畫，尿液顏色是示意色。</small></div>
 <form method="dialog" class="row"><button class="primary">知道了</button></form></dialog>
 <script>
 (function(){
@@ -463,7 +464,7 @@ const maps=[null,
 const lanesByMap=[null,
 ['M430 355C614 355 614 457 430 457','M430 457C520 457 583 517 583 590S520 723 430 723','M430 723C340 723 277 663 277 590S340 457 430 457','M430 457C246 457 246 355 430 355']];
 const torso=[null,
-path('M303 99C313-18 499-33 518 92C526 148 503 193 465 210V242C608 250 786 278 786 392V899Q786 906 779 906H101Q94 906 94 899V392C94 283 238 255 366 242V210Q339 199 321 179L364 151H301L304 126H283Q272 126 279 117Z','#fff4e9','#ebd5c8',3)];
+path('M303 99C313-18 499-33 518 92C526 148 503 193 465 210V242C608 250 762 278 762 392Q758 560 744 730V899Q744 906 737 906H130Q123 906 123 899V730Q115 560 115 392C115 283 238 255 366 242V210Q339 199 321 179L364 151H301L304 126H283Q272 126 279 117Z','#fff4e9','#ebd5c8',3)];
 const map=1;let spots,tracks,lengths,cache,arrows,scale=1,ox=0,oy=0;
 const tube=(d,blue,w=27,attrs='')=>line(d,blue?'#327ab5':'#cf5061',w+4)+line(d,blue?'#66b9f2':'#fe8388',w,attrs)+line(d,blue?'#8ed2ff':'#ffa291',w*.45,'pointer-events="none"');
 const pipe=(d,id)=>line(d,map?'#987ab7':'#9974bf',14)+line(d,map?'#dabbea':'#d7b5ef',8,id?'id="'+id+'"':'');
@@ -475,16 +476,19 @@ const systems={
  kid:pair(path('M-32-41C-70-58-87-13-73 22C-60 55-25 54-19 31C-16 19-33 10-30 0C-29-8-2-24-32-41Z','#b9a5de','#826bb0',4)+line('M-61-12Q-57-31-44-32','#f2dafa',7)),
  bladder:path('M-44-7C-43-33-2-31 0-31C14-31 44-31 44-6C44 20 18 32 0 37Q-44 26-44-7Z','#d0bfee','#976db3',4)+line('M-29-11Q-23-20-10-20','#fff1ff',6),
  cell:'<defs><clipPath id="lens"><circle r="101"/></clipPath></defs>'+
- el(0,0,104,104,'#ddf6ef','stroke="#368f85" stroke-width="3"')+
- '<g clip-path="url(#lens)">'+el(0,0,101,101,'#a4dacb')+
+ el(0,0,104,104,'#fff7ec','stroke="#996178" stroke-width="3"')+
+ '<g clip-path="url(#lens)">'+el(0,0,101,101,'#efd2c7')+
  [[0,-80],[57,-57],[80,0],[57,57],[0,80],[-57,57],[-80,0],[-57,-57]].map(([x,y],i)=>wrap(
  ([0,3,5].includes(i)?'<g class="sprout" transform="scale(0)">':'<g>')+
- el(0,0,31,31,'#fffcee','stroke="#449d91" stroke-width="3"')+el(-x*.075,-y*.075,9,9,'#318e88')+el(-x*.075-2,-y*.075-3,2.5,2.5,'#93dfcc')+'</g>',x,y)).join('')+
- el(0,0,49,49,'#fffbee','stroke="#308f82" stroke-width="4"')+el(21,-23,14,14,'#2f9d91')+el(17,-28,4,4,'#72c8b8')+'</g>'
+ el(0,0,31,31,'#fffcee','stroke="#b87786" stroke-width="3"')+el(-x*.075,-y*.075,9,9,'#8b496e')+el(-x*.075-2,-y*.075-3,2.5,2.5,'#e8a8be')+'</g>',x,y)).join('')+
+ el(0,0,49,49,'#fffbee','stroke="#ad627c" stroke-width="4"')+el(21,-23,14,14,'#82436b')+el(17,-28,4,4,'#efb6c6')+'</g>'
 };
 const tag=(s,x,y,c,edge)=>'<g class="systemTag" transform="translate('+x+' '+y+')"><rect x="-68" y="-24" width="136" height="46" rx="14" fill="'+c+'" stroke="'+edge+'" stroke-width="3"/><text y="8">'+s+'</text></g>';
 const arrow=(x,y,angle,len,c,w=7)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+line('M0 0H'+(len-10),c,w)+path('M'+len+' 0l-14-10v20Z',c,c,1)+'</g>';
-const ring=(d,i)=>line(d,'#bc4958',i===0||i===3?41:49)+line(d,'#ea7177',i===0||i===3?35:43,'id="lane'+i+'"')+line(d,'#f48783',i===0||i===3?21:28);
+function rings(ds){
+ const loop=(i,j,w)=>{let d=ds[i]+ds[j].replace(/^M430 \d+/,'')+'Z';return line(d,'#bc4958',w)+line(d,'#ea7177',w-6)+line(d,'#f48783',w-21)};
+ return loop(0,3,41)+loop(1,2,49)+ds.map((d,i)=>line(d,'transparent',1,'id="lane'+i+'" pointer-events="none"')).join('')
+}
 
 function draw(){
 spots=maps[map];let tracksD=lanesByMap[map];
@@ -499,7 +503,7 @@ let labels={air:[0,-34],lung:[0,10],heart:[0,12],gut:[0,8],liver:[-8,4],cell:[0,
 S.innerHTML=`<g stroke-linejoin="round">${torso[map]}</g>
 <g id="foodPath" opacity="${map?1:0}">${line(digestive,map?'#d79a58':'#cd8269',map?18:15)}${line(digestive,map?'#ffda95':'#ffcf9d',map?12:10,'id="digest"')}</g>
 ${map?line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#619fae',23)+line('M279 119Q298 112 320 112H416Q430 112 430 127V303','#b8e6ea',17)+line(air,'transparent',2,'id="airway"')+'<g id="directionIn">'+arrow(198,112,5,66,'#71cbf9',5)+'</g><g id="directionOut" opacity="0">'+arrow(264,118,185,66,'#9bbefa',5)+'</g>'+arrow(264,182,-14,48,'#ffc94c',5):line(air,'#9bd6ed',11,'opacity=".56"')+line(air,'#459fca',5,'id="airway" stroke-dasharray="5 14"')}
-${branches}${tracksD.map((d,i)=>map?ring(d,i):tube(d,i>1,26,'id="lane'+i+'"')).join('')}
+${branches}${rings(tracksD)}
 ${line(renal,'transparent',1,'id="uRoute"')}${[1,-1].map(k=>pipe(ureter(k))).join('')}${pipe(exit,'exit')}
 ${Object.entries(spots).map(([id,[x,y,z]])=>{let [tx,ty]=labels[id],w=names[id].length*31+24;return `<g class="station" data-loc="${id}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="${names[id]}"><ellipse class="halo" rx="${84*z}" ry="${65*z}"/><g transform="scale(${z})" stroke-linejoin="round"><g class="art">${map&&systems[id]?systems[id]:art[id]}</g></g><g class="label" transform="translate(${tx} ${ty})"><rect fill="transparent" x="${-w/2}" y="-30" width="${w}" height="42"/><text>${names[id]}</text></g></g>`}).join('')}
 <g class="station" role="button" tabindex="0" data-loc="mouth" transform="translate(${offset} ${map?57:0})" aria-label="嘴巴"><ellipse class="halo" cx="361" cy="111" rx="34" ry="27"/><g class="art">${map?el(355,106,54,32,'transparent'):path('M354 104Q369 108 378 101Q373 121 359 117Z','#a34654','#673a48',3)+line('M360 114L366 113','#ff9096',3)}</g></g>
@@ -507,7 +511,7 @@ ${map?'<g pointer-events="none">'+arrow(384,370,-90,37,'#516d89')+arrow(409,331,
 <g class="label" pointer-events="none">
 <text class="minor" x="430" y="412">肺循環</text><text class="minor" x="430" y="623">體循環</text>
 <text class="fine" x="430" y="808">輸尿管</text><text class="fine" x="430" y="902">尿道</text></g>
-<path class="renalLead label" d="M308 780H332L359 766" fill="none" stroke="#a48bc5" stroke-width="3" pointer-events="none"/><path class="label" d="M554 290H526L504 304" stroke="#59adbc" stroke-width="3" fill="none" pointer-events="none"/><g class="label systemNames">${tag('消化系統',151,410,'#ffebc8','#dfa45a')+tag('呼吸系統',622,290,'#d0f3f7','#59adbc')+tag('循環系統',430,568,'#ffdcd9','#de777b')+tag('泌尿系統',240,780,'#eae2ff','#a48bc5')}</g>`;
+<path class="renalLead label" d="M297 780H332L359 766" fill="none" stroke="#a48bc5" stroke-width="3" pointer-events="none"/><path class="label" d="M554 290H526L504 304" stroke="#59adbc" stroke-width="3" fill="none" pointer-events="none"/><g class="label systemNames">${tag('消化系統',151,410,'#ffebc8','#dfa45a')+tag('呼吸系統',622,290,'#d0f3f7','#59adbc')+tag('循環系統',430,568,'#ffdcd9','#de777b')+tag('組織細胞',675,460,'#fbe3ec','#ae6683')+tag('泌尿系統',229,780,'#eae2ff','#a48bc5')}</g>`;
 tracks=tracksD.map((_,i)=>$('lane'+i));lengths=tracks.map(p=>p.getTotalLength());
 cache=tracks.map((p,i)=>{
  const pts=Array.from({length:101},(_,j)=>p.getPointAtLength(lengths[i]*j/100));
@@ -523,7 +527,6 @@ function point(d){let i=Math.floor(d)%4,t=(d%1)*500,j=Math.floor(t),a=cache[i][j
 function nearest(x,y){let dist=Infinity,d=0;for(let i=0;i<4;i++)for(let j=0;j<500;j+=2){let a=cache[i][j],v=Math.hypot(a[0]-x,a[1]-y);if(v<dist){dist=v;d=i+j/500}}return {dist,d}}
 function stationD(k){if(k==='lung')return 0;if(k==='kid')return 2;if(k==='gut')return map?nearest(300,663).d:nearest(322,661).d;return nearest(...spots[k]).d}
 function along(id,t){let path=$(id),p=path.getPointAtLength(path.getTotalLength()*t);return [p.x,p.y]}
-
 
 function gutExit(v,t){
  const p=point(stationD('gut'));
@@ -609,9 +612,9 @@ function put(p,loc,start){
  else if(loc==='kid')kidney();else render()
 }
 function act(loc){
- if(automatic){demoOrgan(loc);return}
+
  if(lost)return;
- if(task){if(paused)say('按「繼續」播放動畫。');return}
+ if(task){if(paused)say('選慢、中或快繼續。');return}
  if(active()){put(active(),loc);return}
  if(loc==='mouth'||loc==='gut'){focusFood(loc==='gut');render();return}
  if(loc==='air'||loc==='lung'){
@@ -622,7 +625,7 @@ function act(loc){
  const set=Object.keys(targets).filter(k=>targets[k]===loc&&!has(k,loc)).map(k=>has(k,'blood')).filter(Boolean);
  if(set.length){transfer(loc,set);return}
  if(['out','bladder'].includes(loc)&&has('w','bladder')){pee();return}
- if(loc==='kid'&&has('w','bladder')&&!has('h','kid')&&!has('u','kid')){say('尿液已經送到膀胱。');return}
+ if(loc==='kid'&&has('w','bladder')&&!has('h','kid')&&!has('u','kid')){return}
  if(loc==='cell'&&(has('o','cell')&&has('g','cell')||has('a','cell')||built))say('點細胞旁的作用按鈕。');
  else if(loc==='cell')say('吃蛋後，將胺基酸送到組織細胞。');
  else if(loc==='heart')say('心臟推動血液循環。');
@@ -639,6 +642,7 @@ function update(dt){
   pieces=pieces.filter(p=>p.exited==null||clock-p.exited<1900);render()
  }
  let distance=dt*total/periods[rate];phase+=distance*.36;
+ let expired=false;
  for(let p of pieces)if(p.loc==='blood'&&(drag&&drag.p)!==p){
  let k=Math.floor(p.d),gap=Infinity;
  let moving=(task&&task.kind)==='carry'&&task.set.includes(p);
@@ -648,6 +652,10 @@ function update(dt){
  else if(dest===(k+1)%4)gap=(1-p.d+k)*lengths[k]+(task.d-dest)*lengths[dest];
  }
  const delta=moving&&p.t!=='n'?Math.max(distance,dt*total/2750):distance;
+ if(diffuses(p)&&!moving){
+   p.laps+=distance/total;
+   if(p.laps>=5-1e-9){if(chosen===p.id)chosen=null;remove(p);expired=true;continue}
+ }
  if(p.t==='n'){
    p.laps+=Math.min(delta,gap)/total;
    if(p.laps>=LAP_LIMIT-1e-9){fail();return}
@@ -658,6 +666,7 @@ function update(dt){
    let left=(1-p.d+k)*lengths[k];
    p.d=delta<left?p.d+delta/lengths[k]:((k+1)%4)+(delta-left)/lengths[(k+1)%4]
  }}
+ if(expired)render();
  const q=task;if(!q)return;let t=clock-q.at,p=q.p;
  switch(q.kind){
  case 'eat':{
@@ -702,19 +711,18 @@ function update(dt){
 function frame(now){
  let dt=clamp(now-previous,0,520);previous=now;
  if(!paused&&!lost&&!document.hidden&&!$('modal').open){
- if(automatic){demoTime+=dt*7200/periods[rate];phase+=dt*total/periods[rate]*.36}
- else while(dt>0&&!lost){let part=Math.min(dt,24);clock+=part;update(part);dt-=part}
- const frameTime=automatic?demoTime:clock;if(frameTime-lastArrow>48){lastArrow=frameTime;for(let {e,i,j,n} of arrows){let a=point(i+(j/n+phase/lengths[i])%1);let cover=Object.entries(spots).some(([k,[x,y,r]])=>{
+
+ while(dt>0&&!lost){let part=Math.min(dt,24);clock+=part;update(part);dt-=part}
+ const frameTime=clock;if(frameTime-lastArrow>48){lastArrow=frameTime;for(let {e,i,j,n} of arrows){let a=point(i+(j/n+phase/lengths[i])%1);let cover=Object.entries(spots).some(([k,[x,y,r]])=>{
  if(!['lung','heart','kid','cell','liver'].includes(k))return false;
  const u=k==='heart'?57:k==='cell'?70:80,v=k==='heart'?54:k==='cell'?74:k==='liver'?40:60;
  return ((a[0]-x)/(u*r))**2+((a[1]-y)/(v*r))**2<1
  });
  if(map&&((a[1]<379&&Math.abs(a[0]-430)<65)||(a[1]>684&&Math.abs(a[0]-430)<61)||(a[0]>512&&a[1]>535&&a[1]<647)))cover=true;
  e.style.visibility=cover?'hidden':'visible';e.setAttribute('transform','translate('+a[0]+' '+a[1]+') rotate('+a[2]+')')}}
- if(automatic){if(demos.size)demoPaint()}else{if(pieces.length||task)paint();paintTraces()}}
+ if(pieces.length||task)paint();paintTraces()}
  requestAnimationFrame(frame)
 }
-
 
 let tokenSize=43,sx=1,quickFood=false;
 function place(el,x,y){
@@ -724,21 +732,21 @@ function place(el,x,y){
 function measure(){
  let r=$('scene').getBoundingClientRect(),phone=r.width<=560||r.width<745&&r.height>r.width*1.15;
  let dock=phone||r.width/r.height<1.10;
- let spare=dock&&automatic?(phone?110:77):0;
+ let spare=0;
  $('scene').classList.toggle('dock',dock);
- $('scene').classList.toggle('tight',phone);$('scene').classList.toggle('autoScene',automatic);
- scale=Math.min(r.width/(dock?724:automatic?1010:780), (r.height-spare)/980);
+ $('scene').classList.toggle('tight',phone);
+ scale=Math.min(r.width/(dock?752:780), (r.height-spare)/980);
  sx=scale;
  scale=Math.min(sx*1.39,(r.height-spare)/980);
  const lens=S.querySelector('[data-loc="cell"] .art').parentNode;
  lens.setAttribute('transform','scale(1 '+sx/scale+')');
- S.querySelector('[data-loc="cell"] .label').setAttribute('transform','translate(0 '+(-116*sx/scale)+')');
+ S.querySelectorAll('.systemNames .systemTag')[3].setAttribute('transform','translate(675 '+(593-139*sx/scale)+')');
  S.querySelectorAll('.station text,.systemTag text,.fine,.minor').forEach(e=>{
  e.style.transformOrigin='center';e.style.transformBox='fill-box';e.style.transform='scaleY('+sx/scale+')'
  });
  ox=(r.width-860*sx)/2;oy=(r.height-980*scale-spare)/2;
  $('scene').classList.toggle('stack',phone||ox+202*sx<Math.min(428,scale*470));
- initParticles();
+
  for(let e of [S,$('flow'),$('airDots'),$('renalFX')]){
    e.setAttribute('preserveAspectRatio','none');e.style.width=860*sx+'px';e.style.height=980*scale+'px';e.style.left=ox+'px';e.style.top=oy+'px'
  }
@@ -758,17 +766,13 @@ function layout(){
    place(air,243-air.offsetWidth/(2*sx),85);
    place(meal,231-meal.offsetWidth/(2*sx),180);
  }
- if(automatic){
-  let list=$('autoList');
-  if($('scene').classList.contains("dock"))place(list,430,980+(list.offsetHeight/2+9)/scale);
-  else place(list,Math.max(838,(map?776:787)+(list.offsetWidth/2+10)/sx),stack?391:458)
- }
+
  for(let [id,x,y] of [
  ['convert',map?116:110,map?720:680],['pee',map?638:640,886],
  ['danger',phone?722:wide?907:734,phone?85:map?380:351]]){
  let e=$(id);if(!e.hidden)place(e,x,y)}
  const key=$('cellKey');
- if(!key.hidden)place(key,674,593-((labels===0?140:110)*sx+key.offsetHeight/2)/scale);
+ if(!key.hidden)place(key,674,593-((labels!==2?168:110)*sx+key.offsetHeight/2)/scale);
  const group=$('metabolism');
  group.classList.toggle('tight',!wide);
  const compact=phone||w-ox-787*sx<group.offsetWidth+22;
@@ -828,7 +832,7 @@ function token(p){
  e.dataset.kind=p.t;e.style.setProperty('--t',b);e.style.setProperty('--edge',edge);e.style.setProperty('--ratio',r);
  e.innerHTML='<span class="orb"><span class="symbol">'+(p.t==='c'?'二氧<br>化碳':s)+'</span>'+(['n','u'].includes(p.t)?'<span class="hazard">'+(p.t==='n'?'<svg viewBox="0 0 24 24"><path fill="#a5ffc2" d="M5 16C-3 11 2 1 12 1S27 11 19 16L18 21H6Z"/><g fill="#142221"><circle cx="7" cy="10" r="3"/><circle cx="17" cy="10" r="3"/><path d="M12 12L10 16H14Z M9 18h2v4H9z M13 18h2v4H13z"/></g></svg>高毒性':'低毒性')+'</span>':'')+'</span>';
  }
- e.classList.toggle('selected',chosen===p.id);e.tabIndex=0;e.setAttribute('aria-label',kinds[p.t][0]+'，'+(names[p.loc]||'血液'));return e
+ e.classList.toggle('selected',chosen===p.id);e.tabIndex=0;e.setAttribute('aria-label',(p.loc==='kid'&&p.t==='h'?'多餘的水':kinds[p.t][0])+'，'+(names[p.loc]||'血液'));return e
 }
 function stoppedPos(p){
  let group=pieces.filter(q=>q.loc===p.loc),i=group.indexOf(p),[x,y]=p.loc==='mouth'?[map?335:361,map?170:111]:spots[p.loc],row=Math.floor(i/3),len=Math.min(3,group.length-3*row);
@@ -856,7 +860,7 @@ const strand=svgNode($('chain'),'polyline',{fill:'none',stroke:'#934e24','stroke
 const beads=Array.from({length:7},(_,i)=>svgNode($('chain'),'circle',{r:7,stroke:'#9d5425','stroke-width':2,fill:['#ffe27a','#fff9de','#ffe051'][i%3]}));
 const fold=[[-31,-10],[-17,-16],[-3,-9],[11,-15],[23,-6],[18,8],[3,9]];
 function pose(e,x,y,z=1,alpha=1){
- e.setAttribute('transform','translate('+x+' '+y+') scale('+z+')');
+ e.setAttribute('transform','translate('+x+' '+y+') scale('+z+' '+(e.closest('#renalFX')?z*sx/scale:z)+')');
  e.setAttribute('opacity',clamp(alpha))
 }
 function growth(made,elapsedMs,removing=false){
@@ -893,8 +897,8 @@ function cellFX(q,t){
  }else if(heat.getAttribute('visibility')==='visible'){
   heat.setAttribute('visibility','hidden');station.classList.remove('energized');cell.style.transform=''
  }
- const making=(q&&q.kind)==='make',aging=(q&&q.kind)==='old',chain=$('chain'),present=automatic?false:built;
- if(!automatic)growth(present&&!aging,making?t-1210:aging?t:0,aging);
+ const making=(q&&q.kind)==='make',aging=(q&&q.kind)==='old',chain=$('chain'),present=built;
+ growth(present&&!aging,making?t-1210:aging?t:0,aging);
  if(!making&&!aging&&!present){
   if(chain.getAttribute('visibility')!=='hidden')chain.setAttribute('visibility','hidden');return
  }
@@ -918,9 +922,10 @@ function cellFX(q,t){
 const twins=[-1,1].map(sign=>{
  let root=svgNode($('renalFX'),'g',{});
  function card(k){
-  let g=svgNode(root,'g',{}),[name,c,b]=kinds[k],w=k==='h'?48:68;
-  svgNode(g,'rect',{x:-w/2,y:-20,width:w,height:40,rx:13,fill:c,stroke:b,'stroke-width':2.5});
-  svgNode(g,'text',{y:8,'font-size':23}).textContent=name;
+  let g=svgNode(root,'g',{'aria-label':k==='h'?'多餘的水':kinds[k][0]}),[name,c,b]=kinds[k];
+  svgNode(g,'circle',{r:30,fill:c,stroke:b,'stroke-width':2.5});
+  if(k==='h'){for(let [s,y] of [['多餘',-2],['的水',18]])svgNode(g,'text',{y,'font-size':19}).textContent=s}
+  else svgNode(g,'text',{y:7,'font-size':21}).textContent=name;
   return g
  }
  let h=card('h'),u=card('u'),w=card('w');
@@ -933,10 +938,10 @@ function renalPaint(q,t){
  if(!on)return;
  for(let side of twins){
   let {sign,root,h:water,u:urea,w:waste}=side;
-  let x=430+sign*49,y=764,m=mixing?smooth((t-240)/840):0,z=clamp(.82/scale,1,1.25);
+  let x=430+sign*49,y=764,m=mixing?smooth((t-240)/840):0,z=clamp(.82/sx,1,1.15);
   for(let [p,e,dir] of [[h,water,-1],[u,urea,1]]){
    let enter=p&&p.arrived!==undefined?smooth((clock-p.arrived)/460):1;
-   pose(e,430+(x-430)*enter,723+(41+dir*(mixing?23:0)*(1-m))*enter,z*(1-.27*m),p?enter*(1-m):0)
+   pose(e,430+(x-430)*enter,723+(41+dir*(mixing?36*sx/scale:0)*(1-m))*enter,z*(1-.27*m),p?enter*(1-m):0)
   }
   let f=smooth((t-1910)/1500),a=along('uRoute',f),k=smooth((t-1660)/250);
   let xx=430+sign*(49+(a[0]-479)*k),yy=y+(a[1]-y)*k;
@@ -944,7 +949,7 @@ function renalPaint(q,t){
  }
 }
 function paint(){
- if(automatic){$('renalFX').style.display='none';S.classList.remove('working','hasMaterial');demoPaint();return}
+
  let q=task,t=q?Math.max(0,clock-q.at):0,breath=1,chew=1,full=!!has('w','bladder'),status=null;
  S.classList.toggle('hasMaterial',pieces.some(p=>p.loc==='cell'));renalPaint(q,t);breath=ventilation(q,t);alarm();cellFX(q,t);
  if((q&&q.kind)==='eat'&&!q.quick)chew=1+.45*Math.sin(Math.PI*clamp(t/610));
@@ -977,7 +982,6 @@ function paint(){
  if(p===q.p&&p.loc!=='blood')a=blend(a,point(stationD(q.loc)),smooth((t-1420)/500));
  if(q.kind==='react'&&p===q.set[0]&&p.loc!=='blood')a=blend(a,point(stationD('cell')),smooth((t-1940)/500));
 
-
  }}
  if(q.kind==='make'&&p===q.set[0]){
    opacity=t<830?1-smooth((t-220)/530):smooth((t-830)/230)*(1-smooth((t-1600)/480));
@@ -993,6 +997,11 @@ function paint(){
 
  }
  if(q.kind==='pee'&&q.p===p)a=along('exit',smooth(t/1120))
+ }
+ if(p.loc==='blood'&&diffuses(p)){
+  const d=clamp(p.laps/5);
+  z*=1-.54*d-.46*d**5;
+  opacity*=1-smooth((d-.70)/.30)
  }
  if((drag&&drag.p)===p&&drag.moved){a=drag.xy;z=1.05}
  const inside=p.loc==='cell'&&['g','o','a'].includes(p.t);
@@ -1012,7 +1021,6 @@ function paint(){
  orb.style.transform='scale('+z+')';orb.style.opacity=opacity;
  }
 
-
  signal()
 }
 const gloss={'消化系統':'食物經消化後，養分由小腸吸收。','呼吸系統':'在肺裡，氧氣進入血液，二氧化碳離開血液。','循環系統':'心臟推動血液，運送氣體、養分和廢物。','泌尿系統':'腎臟形成尿液，經輸尿管送到膀胱，再由尿道排出。'};
@@ -1028,10 +1036,10 @@ function render(){
  if(!pieces.length)clearTraces();
  S.classList.toggle('noNames',labels===2);
  S.classList.toggle('minimal',labels===1);
- $('names').querySelector('span').textContent=['全部標示','系統標示','隱藏標示'][labels];
+ $('names').dataset.level=labels;$('names').setAttribute('aria-label','標示，目前'+['全部標示','系統標示','隱藏標示'][labels]);
  $('names').title='切換標示多寡';
- $('play').innerHTML=icon(paused?'play':'pause')+'<span>'+(paused?'繼續':'暫停')+'</span>';
- Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',rate===i);e.setAttribute('aria-pressed',String(i===rate))});
+
+ Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>{e.classList.toggle('on',(paused?0:rate+1)===i);e.setAttribute('aria-pressed',String(i===rate))});
  $('undo').disabled=!historyLog.length;
  $('clear').disabled=!pieces.length&&!task&&!expanded&&!quickFood&&!built;
  for(let id of ['inhale','exhale']){
@@ -1042,16 +1050,16 @@ function render(){
  $('react').hidden=!!task||!has('g','cell')||!has('o','cell');
  const legend=$('cellKey');
  legend.innerHTML=pieces.filter(p=>p.loc==='cell'&&['g','o','a'].includes(p.t)).map(p=>'<span style="--fill:'+kinds[p.t][1]+';--rim:'+kinds[p.t][2]+'">'+kinds[p.t][0]+'</span>').join('');
- legend.hidden=!legend.childElementCount||labels===2||automatic;
+ legend.hidden=!legend.childElementCount||labels===2;
  $('make').hidden=!!task||built||!has('a','cell');
  $('old').hidden=!!task||!built||pieces.some(p=>p.t==='n');
  $('metabolism').hidden=['react','make','old'].every(k=>$(k).hidden);
  $('convert').hidden=!!task||!has('n','liver');
  $('pee').hidden=!!task||!has('w','bladder');
  for(let el of [...$('chips').children])if(!pieces.some(p=>p.id===Number(el.dataset.id)))el.remove();
- pieces.forEach(token);demoUI();layout();paint()
+ pieces.forEach(token);layout();paint()
 }
-for(let k of Object.keys(foods))$(k).onclick=()=>{if(automatic){toggleDemo(foods[k][2]);return}let quick=quickFood;focusFood(false);eat(k,quick)};
+for(let k of Object.keys(foods))$(k).onclick=()=>{let quick=quickFood;focusFood(false);eat(k,quick)};
 for(let id of ['inhale','exhale']){
  let out=id==='exhale';
  $(id).insertAdjacentHTML('afterbegin','<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="'+(out?'translate(34 0) scale(-1 1)':'')+'"><path d="M3 12H18M7 22H17M3 17H30M24 11L30 17L24 23"/></g></svg>');
@@ -1059,12 +1067,12 @@ for(let id of ['inhale','exhale']){
 }
 for(let id of ['react','make','old','convert'])$(id).onclick=()=>metabolic(id);
 $('pee').onclick=pee;
-$('play').onclick=()=>{paused=!paused;previous=performance.now();render()};
-Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>e.onclick=()=>{rate=i;render()});
+
+Array.from($('speed').querySelectorAll('button')).forEach((e,i)=>e.onclick=()=>{paused=i===0;if(i)rate=i-1;previous=performance.now();render()});
 $('undo').onclick=()=>{if(historyLog.length){focusFood(false);restore(historyLog.pop())}};
-$('clear').onclick=()=>{if(!window.confirm('清空目前演示，重新開始嗎？'))return;previous=performance.now();if(automatic){clearDemo();return}focusFood(false);reset()};
+$('clear').onclick=()=>{if(!window.confirm('清空目前演示，重新開始嗎？'))return;previous=performance.now();focusFood(false);reset()};
 $('names').onclick=()=>{labels=(labels+1)%3;render()};
-$('help').onclick=()=>$('modal').showModal();
+
 $('failure').oncancel=e=>e.preventDefault();
 $('again').onclick=()=>{focusFood(false);reset()};
 $('retry').onclick=()=>{
@@ -1077,13 +1085,13 @@ $('retry').onclick=()=>{
 };
 S.addEventListener('click',e=>{
  let sys=e.target.closest('.systemTag');
- if(sys){say(gloss[sys.textContent],3800);return}
+ if(sys){if(sys.textContent==='組織細胞')act('cell');else say(gloss[sys.textContent],3800);return}
  let g=e.target.closest('[data-loc]');if(g)act(g.dataset.loc);else{chosen=null;render()}
 });
 document.addEventListener('keydown',e=>{
  if($('modal').open||lost)return;
  if(e.key==='Escape'){chosen=null;focusFood(false);render()}
- if(e.key===' '||e.key==='Enter'){let loc=e.target.dataset.loc;if(loc){e.preventDefault();act(loc)}else if(e.target===document.body){e.preventDefault();$('play').click()}}
+ if(e.key===' '||e.key==='Enter'){let loc=e.target.dataset.loc;if(loc){e.preventDefault();act(loc)}else if(e.target===document.body){e.preventDefault();$('speed').querySelectorAll('button')[paused?rate+1:0].click()}}
 });
 function xy(e){let r=$('scene').getBoundingClientRect();return [(e.clientX-r.left-ox)/sx,(e.clientY-r.top-oy)/scale]}
 let tapped=0,tappedAt=0;
@@ -1123,354 +1131,32 @@ for(let name of ['pointerup','pointercancel'])document.addEventListener(name,rel
 if(window.ResizeObserver)new ResizeObserver(measure).observe($('scene'));
 focusFood(false);
 document.addEventListener('visibilitychange',()=>{previous=performance.now()});let traces=[],traceAt=-1000;
+function diffuses(p){return p.t==='g'||p.t==='o'||p.t==='a'}
 function clearTraces(){traces=[];traceAt=-1000;$('effects').textContent=''}
 function paintTraces(){
  const now=clock;
- if(now-traceAt>410*periods[rate]/7200&&traces.length<4){
-   const p=pieces.find(p=>p.t==='g'&&p.loc==='blood'&&p!==(drag&&drag.p)&&p.d>1.12&&p.d<2.88&&Math.abs(2-p.d)>.13);
-   if(p){
+ if(now-traceAt>520*periods[rate]/7200){
+   traceAt=now;
+   for(const p of pieces){
+    if(!diffuses(p)||p.loc!=='blood'||p===(drag&&drag.p)||p.d<1.08||p.d>2.92||Math.abs(2-p.d)<.13||p.laps>4.85||traces.length>=14)continue;
+
     const [x,y,angle]=point(p.d);
     const el=document.createElement('i');el.className='trace';el.setAttribute('aria-hidden','true');$('effects').append(el);
-    traces.push({el,x,y,dx:Math.sin(angle*Math.PI/180),dy:-Math.cos(angle*Math.PI/180),start:now,duration:1040*Math.sqrt(periods[rate]/7200)});
-    traceAt=now
+    el.style.background=kinds[p.t][1];el.style.borderColor=kinds[p.t][2];el.style.opacity=0;
+    traces.push({el,amount:1-p.laps/5,x,y,dx:Math.sin(angle*Math.PI/180),dy:-Math.cos(angle*Math.PI/180),start:now,duration:1040*Math.sqrt(periods[rate]/7200)});
+
    }
  }
- traces=traces.filter(({el,x,y,dx,dy,start,duration})=>{
+ traces=traces.filter(({el,amount,x,y,dx,dy,start,duration})=>{
   let t=(now-start)/duration;
   if(t>=1){el.remove();return false}
   let r=15+52*t;
-  el.style.opacity=.66*Math.sin(Math.PI*Math.pow(t,.64));
-  el.style.transform='translate3d('+(ox+(x+dx*r)*sx)+'px,'+(oy+(y+dy*r)*scale)+'px,0) translate(-50%,-50%) scale('+(1-.5*t)+')';
+  el.style.opacity=.55*amount*Math.sin(Math.PI*Math.pow(t,.64));
+  el.style.transform='translate3d('+(ox+(x+dx*r)*sx)+'px,'+(oy+(y+dy*r)*scale)+'px,0) translate(-50%,-50%) scale('+(Math.sqrt(amount)*(1-.5*t))+')';
   return true
  })
 }
 
-
-let automatic=false,demoTime=0,demos=new Map(),modePause=false,breathAt=0;
-const canvas=$('particles'),ctx=canvas.getContext('2d'),buttons={}, demoKeys=['o','c','g','h','a','n','u'];
-const pigments={o:['#53f1d8','#056b65'],c:['#878f9e','#283549'],g:['#f547a8','#8d1254'],h:['#52b6ff','#1452aa'],a:['#fffaac','#916915'],n:['#4ce395','#276721'],u:['#c2de80','#617114'],w:['#ffc35a','#926009'],rice:['#ffb269','#a64809']};
-let markers={},boxes=[];
-function movingDot(k,p,r,alpha=1){
- if(!markers[k]&&alpha>.72)markers[k]=p;
- dab(k,p,r,alpha)
-}
-function markParticles(){
- if(labels===2)return;
- for(let [k,p] of Object.entries(markers)){
-   let [x,y]=p,sg=x<430?-1:1,sz=captionSize+(scale<.65?1:0);
-   let title=k==='n'?'氨・高毒性':k==='u'?'尿素・低毒性':kinds[k][0];
-   let w=sz*title.length+16,h=sz+10;
-   for(let [a,b] of [[sg,0],[sg,1],[sg,-1],[-sg,0],[0,-1],[0,1]]){
-    let cx=x+a*(w/2+12),cy=y+b*(h/2+13);
-    if(cx<w/2||cx>860-w/2||cy<h/2||cy>980-h/2||boxes.some(([X,Y,W,H])=>Math.abs(X-cx)<(w+W)/2+3&&Math.abs(Y-cy)<(h+H)/2+3))continue;
-    strokePts([p,[cx,cy]],pigments[k][1],1.8,.86);
-    dab(k,p,7);note(title,cx,cy,k,true);break
-   }
- }
-}
-const activated=k=>demos.has(k),elapsed=k=>demoTime-demos.get(k);
-for(let k of demoKeys){
- let b=document.createElement('button');buttons[k]=b;
- b.style.setProperty('--chip',kinds[k][1]);b.style.setProperty('--rim',kinds[k][2]);
- b.innerHTML='<i aria-hidden="true"></i>'+kinds[k][0];b.onclick=()=>toggleDemo(k);
- $('autoList').append(b)
-}
-function setDemo(next){
- if(next===automatic||lost||drag)return;
- [modePause,paused]=[paused,modePause];automatic=next;chosen=null;
- lastArrow=-100;previous=performance.now();focusFood(false);say('');
- $('app').classList.toggle('demo',next);$('modal').classList.toggle('demoHelp',next);
- $('hands').setAttribute('aria-pressed',!next);$('watch').setAttribute('aria-pressed',next);
- canvas.hidden=!next;$('alarm').hidden=next;
- if(next){$('danger').hidden=true;$('signal').hidden=true;$('signal').dataset.last=''}
- measure();render()
-}
-$('hands').onclick=()=>setDemo(false);$('watch').onclick=()=>setDemo(true);
-$('autoBreath').onclick=()=>toggleDemo('o');
-function toggleDemo(k){
- if(!automatic)return;
- if(activated(k))demos.delete(k);else{
-  if(demos.size>=3){say('已選三種，先點一下要關閉的物質。');return}
-  if(k==='o'||k==='c'&&!activated('o'))breathAt=demoTime;
-  demos.set(k,demoTime);paused=false;previous=performance.now()
- }
- say('');render()
-}
-function demoOrgan(loc){
- const k={lung:'o',air:'o',cell:'c',liver:'u',kid:'h',mouth:'g',gut:'g'}[loc];
- if(k)toggleDemo(k);else if(loc==='heart')say('心臟推動血液循環。');
- else say('開啟水和尿素，觀察尿液的去向。')
-}
-function clearDemo(){demos.clear();demoTime=0;lastArrow=-100;paused=false;say('');render()}
-function demoUI(){
- $('autoList').dataset.count='已選 '+demos.size+'/3';
- if(automatic){
-  $('clear').disabled=demos.size===0;
-  for(let k of demoKeys){buttons[k].setAttribute('aria-pressed',activated(k));buttons[k].classList.toggle('on',activated(k))}
-  $('foodPath').style.opacity=map||activated('g')||activated('a')||activated('h')?1:0
- }
- for(let [id,k] of Object.entries({rice:'g',egg:'a',drink:'h',autoBreath:'o'})){
-  let b=$(id);b.classList.toggle('on',automatic&&activated(k));
-  if(automatic){b.disabled=false;b.setAttribute('aria-pressed',activated(k))}
-  else b.removeAttribute('aria-pressed')
- }
-}
-let routes={},unit=1,stops={},startPoints=[],captionSize=18;
-function initParticles(){
- if(!ctx)return;
- let dpr=Math.min(devicePixelRatio||1,1.6);
- const cw=Math.ceil(860*sx*dpr),ch=Math.ceil(980*scale*dpr);if(canvas.width!==cw)canvas.width=cw;if(canvas.height!==ch)canvas.height=ch;
- Object.assign(canvas.style,{left:ox+'px',top:oy+'px',width:860*sx+'px',height:980*scale+'px'});
- ctx.setTransform(canvas.width/860,0,0,canvas.height/980,0,0);
- captionSize=clamp(15/scale,18,27);unit=clamp(.86/scale,.96,1.38);
- if(!routes.airway)for(let id of ['airway','digest','uRoute','exit']){
-  let p=$(id),len=p.getTotalLength();
-  routes[id]=Array.from({length:141},(_,i)=>{let a=p.getPointAtLength(len*i/140);return [a.x,a.y]})
- }
- startPoints=[0];let sum=lengths.reduce((s,v)=>s+v,0);
- for(let l of lengths)startPoints.push(startPoints[startPoints.length-1]+l/sum*7200);
- startPoints[4]=7200;
- for(let name of ['lung','gut','kid','liver','cell'])stops[name]=eta(stationD(name))
-}
-function eta(d){let i=Math.floor(d);return startPoints[i]+(d-i)*(startPoints[i+1]-startPoints[i])}
-function route(id,p){return routes[id][Math.round(clamp(p)*140)]}
-function onLoop(time,offset=0){
- let t=(time%7200+7200)%7200,i=t<startPoints[1]?0:t<startPoints[2]?1:t<startPoints[3]?2:3;
- let [x,y,a]=point(i+(t-startPoints[i])/(startPoints[i+1]-startPoints[i]));
- let rad=a*Math.PI/180;
- return [x-Math.sin(rad)*offset,y+Math.cos(rad)*offset]
-}
-function dab(k,where,r=5,alpha=1){
- if(alpha<=0)return;
- let [x,y]=where,c=pigments[k];r*=unit;
- ctx.globalAlpha=clamp(alpha);ctx.beginPath();ctx.ellipse(x,y,r,r*sx/scale,0,0,Math.PI*2);
- ctx.fillStyle=c[0];ctx.fill();ctx.lineWidth=1.45*unit;ctx.strokeStyle=c[1];ctx.stroke();
- if(r>4){ctx.beginPath();ctx.arc(x-r*.27,y-r*.3,r*.29,0,Math.PI*2);ctx.fillStyle='#ffffffb8';ctx.fill()}
- ctx.globalAlpha=1
-}
-function note(text,x,y,k='o',force=false){
- if(labels===2&&!force)return;
- let r=captionSize;
- ctx.font='bold '+r+'px "PingFang TC","Microsoft JhengHei",sans-serif';
- let w=ctx.measureText(text).width+17,h=r+11;
- x=clamp(x,w/2+2,858-w/2);boxes.push([x,y,w,h]);ctx.fillStyle=force?kinds[k][1]:'#fffffff5';ctx.strokeStyle=pigments[k][1];ctx.lineWidth=1.75;
- ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,h*.38);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();
- ctx.fillStyle=force?"#182034":pigments[k][1];ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+1)
-}
-function strokePts(pts,color,width,opacity){
- ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);
- ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=color;ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1
-}
-function interp(a,b,p){return blend(a,b,smooth(p))}
-function arteryToLung(p){
- const [x,y]=point(1.105),target=map?[476,294]:[482,234];
- if(map){
-   let right=[639,439],up=[623,337];
-   return blend(blend(blend([x,y],right,p),blend(right,up,p),p),blend(blend(right,up,p),blend(up,target,p),p),p)
- }
- let mid=[608,311];
- return blend(blend([x,y],mid,p),blend(mid,target,p),p)
-}
-function capillary(t,where){
- let p=onLoop(t);
- for(let i=-1;i<=1;i++){
-  let a=onLoop(t-75),b=onLoop(t+75),reach=.39+i*.108;
-  let c=blend(a,where,reach),d=blend(b,where,reach);
-  let pts=Array.from({length:12},(_,j)=>{let f=j/11;return blend(blend(blend(a,c,f),blend(c,d,f),f),blend(blend(c,d,f),blend(d,b,f),f),f)});
-  strokePts(pts,'#d34752',2,.7)
- }
-}
-function gases(){
- let oxygen=activated('o'),carbon=activated('c'),air=oxygen||carbon,t=(demoTime-breathAt)%5700;
- const [x,y]=spots.lung;
- let size=air?smooth(t/600)-smooth((t-3060)/610):0;
- let breath=S.querySelector('[data-loc="lung"] .art');
- breath.style.transform='scale('+(.96+.205*size)+')';
- if(map){
-  $('directionIn').setAttribute('opacity',air&&t>=640&&t<2030?1:0);
-  $('directionOut').setAttribute('opacity',air&&t>=3710&&t<5250?1:0)
- }
- if(oxygen){
-  let a=elapsed('o');
-  for(let i=0;i<(demos.size>1?8:12);i++){
-   let step=t-650-i*52,side=i%2?1:-1;
-   let spot=[x+side*(22+((i*13)%34)),y-9+((i*17)%37)];
-   if(step>=0&&step<1050){
-    let p=step/1050,v=p<.85?route('airway',p*(map?.90:1)/.85):interp(route('airway',map?.90:1),spot,(p-.85)/.15);
-    dab('o',[v[0]+Math.sin(i*7)*2,v[1]],4.8)
-   }else if(step>=1050){
-    let f=clamp((step-1450)/1370);
-    if(f<1)dab('o',interp(spot,onLoop((i%6-3)*39,(i%3-1)*6),f),4.6,1-smooth((f-.79)/.21))
-   }
-  }
-  for(let i=0;i<2;i++)dab('o',onLoop(-900+(i*421+a*.29)%900,-6),3.5,.64);
-  if(a>1550&&a<5180&&labels===0){
-   note('氧氣多',map?621:618,map?339:228);
-   note('氧氣少',map?251:189,map?371:309)
-  }
-  const exits=[1.25,stationD('cell'),1.76].map(eta);
-  for(let i=0;i<(demos.size>1?12:20);i++){
-   let u=(a-3250-i*(demos.size>1?600:360))%7200;if(u<0)continue;
-   let n=i%5,end=n===4?7200:exits[[0,1,1,2][n]],p=onLoop(Math.min(u,end),(i%3-1)*7);
-   if(u<=end)movingDot('o',p,n===4&&u>exits[1]?3.6:5.3,n===4&&u>exits[1]?.65:1);
-   else if(u<end+800){let f=(u-end)/800;dab('o',interp(p,exchangeSite(end),f),4.7,1-f*f)}
-  }
- }
- if(carbon){
-  let age=elapsed('c'),len=7200-stops.cell;
-  for(let i=0;i<(demos.size>1?7:11);i++){
-   let u=(age-i*(demos.size>1?1030:660))%7200;if(u<0)continue;
-   if(u<860)dab('c',interp(spots.cell,onLoop(stops.cell),u/860),5.5);
-   else if(u<860+len)movingDot('c',onLoop(stops.cell+u-860,((i%4)-1.5)*5),5.1);
-   else if(u<1780+len)dab('c',interp(onLoop(0),[x+(i%2?1:-1)*(22+i%5*7),y+14],(u-860-len)/920),4.9);
-  }
-  if(age>len+1240){
-   for(let i=0;i<5;i++){
-    let p=(t-3710-i*110)/1110;
-    let v=[x+(i%2?1:-1)*(22+i%5*7),y-8+i*3];
-    if(p<0)dab('c',v,4.1,clamp((age-len-1240)/680)*(t<2600?.54:.96));
-    else if(p<1.14)dab('c',p<.15?interp(v,route('airway',map?.85:1),p/.15):route('airway',(map?.85:1)*Math.max(0,1-p)/.85),5,1-smooth((p-.96)/.18))
-   }
-  }
- }
-}
-function exchangeSite(t){
- if(Math.abs(t-stops.cell)<30)return [spots.cell[0]-15,spots.cell[1]+7*sx/scale];
- const [x,y]=onLoop(t);return [x+64,y+(t<stops.cell?-34:38)]
-}
-function gutFlow(k){
- let age=elapsed(k),t=age%10000,entry=stops.gut,portal=stops.liver-entry;
- const [x,y]=spots.gut;
- if(t<2190){
-  let p=route('digest',smooth(t/2190));
-  const group=['g','a','h'].filter(z=>activated(z)&&elapsed(z)%10000<2190);if(group.length>1)p[1]+=(group.indexOf(k)-(group.length-1)/2)*(captionSize+11);
-  if(labels===2)dab(k,p,10);else note({g:'澱粉',a:'蛋白質',h:'水'}[k],...p,k==='g'?'rice':k)
- }
- if(t>2230&&t<3620&&labels===0&&['g','a','h'].filter(z=>activated(z)&&elapsed(z)%10000>1850&&elapsed(z)%10000<3620).slice(-1)[0]===k)note(kinds[k][0],map?184:430,map?749:628,k);
- let n=demos.size>1?6:10;
- for(let i=0;i<n;i++){
-  let u=(age-2000-i*206)%10000;if(u<0)continue;
-  let v=[x+Math.sin(i*7.3)*31,y+Math.cos(i*1.3)*25];
-  let off=(i%3-1)*6;
-  if(u<500)dab(k,interp(route('digest',1),v,u/500),5.5);
-  else if(u<1340){
-   let s=smooth((u-500)/840);
-   let p=gutExit(v,s);
-   dab(k,p,5.5)
-  }else if(u<1340+portal)dab(k,onLoop(entry+u-1340,off),5.3);
-  else if(u<1910+portal)dab(k,interp(onLoop(stops.liver,off),spots.liver,(u-1340-portal)/570),5);
- }
- if(k==='g'){
-   const [lx,ly]=spots.liver;
-   let stored=clamp((age-3740-portal)/1500);
-   for(let i=0;i<5*stored;i++){
-    let theta=i*2.4,r=6*Math.sqrt(i);
-    dab('g',[lx-8+Math.cos(theta)*r,ly+Math.sin(theta)*r],4.8)
-   }
-   if(stored>.36)note('肝糖',map?427:165,map?519:476,'g')
- }
-}
-function nutrients(k){
- const t=elapsed(k)-4120-(stops.liver-stops.gut);
- if(t<0)return;
- const heart=7200-stops.liver,lungStart=heart+eta(1.105);
- const ends=[eta(1.25),stops.cell,eta(1.76)];
- const n=demos.size>1?6:k==='g'?12:9;
- if(k==='g'&&t>=lungStart){
-   strokePts(Array.from({length:23},(_,i)=>arteryToLung(i/22)),'#d85245',4,.73);
-   if(labels===0&&t-lungStart<4000)note('肺細胞',map?652:644,map?372:211,'g')
- }
- for(let i=0;i<n;i++){
-  let p=(t-i*7200/n)%7200;if(p<0)continue;
-  let off=(i%3-1)*6,idx=i%5;
-  let toLung=k==='g'&&idx===0;
-  let end=toLung?lungStart:heart+(k==='h'?stops.kid:k==='a'?stops.cell:ends[[0,0,1,1,2][idx]]);
-  let u=p-310;
-  if(u<0)dab(k,interp(spots.liver,onLoop(stops.liver,off),p/310),5);
-  else if(u<end)movingDot(k,onLoop(stops.liver+u,off),k==='h'?5.8:5.2);
-  else if(toLung){
-   let f=(u-end)/1220;if(f<=1)dab(k,arteryToLung(f),5.1,1-smooth((f-.73)/.27))
-  }else if(u<end+(k==='g'?1450:870)){
-   let f=Math.min(1,(u-end)/870);
-   let dest=k==='h'?[430+(i%2?48:-48),764]:exchangeSite(end-heart);
-   dab(k,interp(onLoop(stops.liver+end,off),dest,f),5,k==='g'?1-smooth((u-end-980)/470):1-.88*f*f)
-  }
- }
- if(k==='a'&&!activated('n')&&t>heart+stops.cell+630){
-  const [x,y]=spots.cell;
-  for(let i=0;i<7;i++)dab('a',[x-21+i*7,y-35+Math.sin(i*1.6)*6],4.7);
-  if(labels===0&&!activated('n'))note('合成蛋白質',x,y-160,'a')
- }
-}
-function nitrogen(){
- if(activated('n')){
-  let a=elapsed('n'),t=a%8150,dt=stops.liver-stops.cell;
-  if(t<2580){
-   let [x,y]=spots.cell;
-   if(t<2380)note('分解蛋白質',x,y-160,'a');
-   
-  }
-  for(let i=0;i<4;i++){
-   let p=(a-2600-i*396)%8150;if(p<0)continue;
-   let pos=p<720?interp(spots.cell,onLoop(stops.cell),p/720):p<720+dt?onLoop(stops.cell+p-720,i%2?5:-5):interp(onLoop(stops.liver),spots.liver,(p-720-dt)/440);
-   if(p<1160+dt){ctx.shadowColor='#5effad';ctx.shadowBlur=9;movingDot('n',pos,6);ctx.shadowBlur=0}
-  }
-  
-  if(t>3880+dt&&t<6250+dt)note('轉成尿素',map?268:211,map?428:439,'u')
- }
- if(activated('u')){
-  let age=elapsed('u'),dt=7200-stops.liver+stops.kid;
-  for(let i=0;i<(demos.size>1?6:10);i++){
-   let p=(age-i*(demos.size>1?1200:720))%7200;if(p<0)continue;
-   if(p<530)dab('u',interp(spots.liver,onLoop(stops.liver),p/530),5.8);
-   else if(p<=dt+530)movingDot('u',onLoop(stops.liver+p-530,i%2?7:-7),5.4);
-   else if(p<dt+1150)dab('u',interp(onLoop(stops.kid),[430+(i%2?48:-48),764],(p-dt-530)/620),5.6)
-  }
- }
- let h=activated('h')?elapsed('h')-5200-(stops.liver-stops.gut)-(7200-stops.liver+stops.kid):-1;
- let u=activated('u')?elapsed('u')-1150-(7200-stops.liver+stops.kid):-1;
- let t=Math.min(u,h)%6200,[x,y]=spots.kid;
- for(let sign of [-1,1]){
-  let cx=x+sign*49;
-  if(t<1250){
-   let f=t>=0?smooth(t/1250):0;
-   if(h>=0)dab('h',[cx,y-(u>=0?12:0)*(1-f)],9,1-f);
-   if(u>=0)dab('u',[cx,y+(h>=0?12:0)*(1-f)],8,1-f)
-  }
-  if(t>=900&&t<3150){
-   let p=route('uRoute',smooth((t-1570)/1510)),k=smooth((t-1320)/250);
-   dab('w',[cx+sign*(p[0]-479)*k,p[1]],10-3*k,smooth((t-900)/380)*(1-smooth((t-2950)/200)))
-  }
- }
- if(t>=2940&&t<6240){
-  let [bx,by]=spots.bladder,f=smooth((t-4160)/1180);
-  dab('w',route('exit',f),14-5*f,smooth((t-2940)/230)*(1-smooth((t-5680)/520)));
-  note('尿液',535,by,'w')
- }
-}
-function demoPaint(){
- markers={};boxes=[];
- if(scale<.75)boxes.push([80,232,230,239]);
- if(labels!==2){
-  boxes.push([430,277,126,105],[430,459,64,55],[675,477,110,32],[181,644,66,35],[280,488,55,30],[151,410,137,47],[622,290,135,49],[430,768,140,44]);
-  if(map)boxes.push([430,566,127,47],[430,406,84,29],[552,445,62,32],[630,693,120,28],[256,516,54,30]);
-  else boxes.push([206,302,89,34],[430,442,65,32],[615,604,120,32]);
- }
- ctx.clearRect(0,0,860,980);
- let o=activated('o'),g=activated('g');
- const ageA=activated('a')?elapsed('a')-4750-(stops.liver-stops.gut)-(7200-stops.liver+stops.cell):-1;
- const ageN=activated('n')?elapsed('n')%8150:-1;
- if(ageN>=0)growth(ageN<1100,ageN<1100?0:ageN-1100,ageN>=1100&&ageN<5000);
- else growth(false,ageA);
- let react=o&&g?Math.min(elapsed('o')-6200,elapsed('g')-4120-(stops.liver-stops.gut)-(7200-stops.liver+stops.cell)-800):-1;
- cellFX(react>0&&react%9300<3840?{kind:'react'}:null,react%9300);
- S.querySelector('[data-loc="bladder"] .art').style.transform='';
- S.querySelector('[data-loc="mouth"] .art').style.transform='';
- if(o||g)for(let t of [eta(1.25),stops.cell,eta(1.76)])capillary(t,exchangeSite(t));
- gases();
- for(let k of ['g','a','h'])if(activated(k)){gutFlow(k);nutrients(k)}
- nitrogen();markParticles()
-}
 window.addEventListener('resize',measure);
 for(const d of [$('modal'),$('failure')]){
  if(typeof d.showModal!=='function'){
@@ -1489,7 +1175,7 @@ window.addEventListener('resize',refit);
 window.addEventListener('orientationchange',()=>setTimeout(refit,320));
 window.addEventListener('pageshow',refit);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',refit);
-draw();if(ctx)setDemo(true);else{$('watch').disabled=true;say('目前使用手動演示。')}refit();requestAnimationFrame(frame);
+draw();refit();requestAnimationFrame(frame);
 $('startup').hidden=true;
 if(innerWidth>innerHeight&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||innerWidth<=1366&&innerHeight>=600&&innerWidth/innerHeight<1.46)){
  tipRotate.hidden=false;tipRotate.onclick=hideRotation;
