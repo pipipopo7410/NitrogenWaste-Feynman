@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="application-name" content="氮廢何來何去 v0.16"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="application-name" content="氮廢何來何去 v1.0"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>氮廢何來何去？｜剛剛數位小教室</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -393,6 +393,10 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
 #body [data-loc="cell"] .label{display:none}
 @media(max-width:369px){#app header #names svg,#app header #clear svg{display:none}}
 @media(max-height:530px){#app header{padding:3px}#app header #speed button{width:36px;height:36px}}
+#concept{flex:none;height:1.6em;line-height:1.45;text-align:center;font-weight:550;font-size:clamp(11px,3.2vw,19px);color:#fff3d8;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .32s}
+#concept.show{opacity:1}
+@media(max-width:550px){#concept{margin-right:46px}}
+@media(prefers-reduced-motion:reduce){#concept{transition:none}}
 </style></head>
 <body>
 <div id="startup" role="status">正在開啟教材… 若停在這裡，請改用 Safari 開啟教材網址。</div>
@@ -429,9 +433,9 @@ dialog[open]{position:fixed;inset:0;margin:auto;max-height:88vh;overflow:auto;z-
 <button class="float key" id="convert" hidden>轉成尿素</button><button class="float key" id="pee" hidden>排尿</button>
 <div id="danger" class="float" hidden><span></span><div class="meter"><i></i><i></i><i></i></div><small>快把氨送到肝臟</small></div>
 <div id="signal" class="float" role="status" hidden></div><div id="cue" role="status" hidden></div>
-</section></main></div>
+</section></main><div id="concept" role="status" aria-live="polite" aria-atomic="true"></div></div>
 <div id="alarm"></div>
-<dialog id="failure"><h2>氨中毒，生命停止</h2><p>氨已隨血液繞了三圈。想一想，哪個器官能將氨轉成毒性較低的尿素？</p><form method="dialog" class="row"><button id="retry" class="primary">重試這一段</button><button id="again" class="secondary">從頭開始</button></form></dialog>
+<dialog id="failure"><h2>氨中毒，生命停止</h2><p>三圈是演示限制，氨中毒沒有固定圈數。想一想，哪個器官能將氨轉成毒性較低的尿素？</p><form method="dialog" class="row"><button id="retry" class="primary">重試這一段</button><button id="again" class="secondary">從頭開始</button></form></dialog>
 <dialog id="modal"><h2>輪流操作，講給同學聽</h2>
 
 <div id="tutorial"><p>點「吃飯」、「吃蛋」或「喝水」。想跳過消化，先點小腸就能直接選養分。吸氣、吐氣要輪流按。</p>
@@ -577,8 +581,22 @@ function paintResidue(){
 }
 function snap(){return JSON.stringify({expanded,pieces:pieces.filter(p=>p.exited==null),built})}
 function save(){historyLog.push(snap());if(historyLog.length>90)historyLog.shift()}
-function restore(v){residueAt=null;let s=JSON.parse(v);built=s.built;expanded=s.expanded;pieces=s.pieces;task=drag=chosen=null;lost=false;paused=false;say('');clearTraces();render()}
-function reset(){residueAt=null;built=false;pieces=[];task=drag=chosen=null;lost=paused=expanded=false;historyLog=[];say('');clearTraces();render()}
+const concepts={
+ make:'細胞長大與修補組織都需要蛋白質。',
+ old:'蛋白質先分解成胺基酸，胺基酸脫胺後才產生氨。',
+ danger:'三圈是演示限制，氨中毒沒有固定圈數。',
+ kidney:'尿素已溶在血液中，腎臟持續形成尿液。',
+ uptake:'五圈是示意，縮小代表物質逐漸進入組織。'
+};
+let untilNote=0,currentNote='';
+function explain(key){
+ if(key==='uptake'&&clock<untilNote)return;
+ currentNote=key;untilNote=clock+4800;
+ const line=$('concept');line.textContent=concepts[key]||'';
+ if(key)line.classList.add('show');else{line.classList.remove('show');untilNote=0}
+}
+function restore(v){explain('');residueAt=null;let s=JSON.parse(v);built=s.built;expanded=s.expanded;pieces=s.pieces;task=drag=chosen=null;lost=false;paused=false;say('');clearTraces();render()}
+function reset(){explain('');residueAt=null;built=false;pieces=[];task=drag=chosen=null;lost=paused=expanded=false;historyLog=[];say('');clearTraces();render()}
 function say(text,ms=2350){clearTimeout(cueTimer);$('cue').hidden=!text;$('cue').textContent=text;cueTimer=setTimeout(()=>$('cue').hidden=true,ms)}
 function pulse(loc){let e=S.querySelector('[data-loc="'+loc+'"]');if(!e||loc==='lung')return;e.classList.remove('tap');e.getBoundingClientRect();e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),410)}
 function begin(kind,extra={}){save();chosen=null;paused=false;say('');task={kind,at:clock,...extra}}
@@ -603,15 +621,17 @@ function metabolic(op){
  const nitrogen=pieces.some(p=>p.t==='n');
  if(op==='old'){
    if(!built||nitrogen)return;
-   begin('old',{loc:'cell'});task.p=create('old','cell');task.set=[task.p];render();return
+   begin('old',{loc:'cell'});explain('old');task.p=create('old','cell');task.set=[task.p];render();return
  }
  let set={react:[g,o],make:[a],convert:[n]}[op];
  if(!set||!set.every(Boolean)||op==='make'&&built)return;
+ if(op==='make')explain('make');
  begin(op,{slot:pieces.filter(p=>p.loc==='cell').indexOf(g),set,loc:op==='convert'?'liver':'cell'});render()
 }
 function kidney(){
  const h=has('h','kid'),u=has('u','kid');
  if(!(u&&h)){finish();return}
+ explain('kidney');
  task={kind:'kidney',at:clock,set:[h,u],p:h};
  chosen=null;paused=false;say('');render()
 }
@@ -662,9 +682,11 @@ function act(loc){
 }
 function startBlood(p,loc){p.loc='blood';p.d=stationD(loc);p.laps=0}
 function fail(){
- lost=true;paused=true;drag=chosen=null;say('');render();$('failure').showModal()
+ explain('');lost=true;paused=true;drag=chosen=null;say('');render();$('failure').showModal()
 }
 function update(dt){
+ if(currentNote&&clock>=untilNote)explain('');
+ if(currentNote==='old'&&clock>=untilNote-900&&has('n','blood'))explain('danger');
  if(pieces.some(p=>p.exited!=null&&clock-p.exited>=1900)){
   pieces=pieces.filter(p=>p.exited==null||clock-p.exited<1900);render()
  }
@@ -680,6 +702,7 @@ function update(dt){
  }
  const delta=moving&&p.t!=='n'?Math.max(distance,dt*total/2750):distance;
  if(diffuses(p)&&!moving){
+   if(p.laps<4.65&&p.laps+distance/total>=4.65)explain('uptake');
    p.laps+=distance/total;
    if(p.laps>=5-1e-9){if(chosen===p.id)chosen=null;remove(p);expired=true;continue}
  }
